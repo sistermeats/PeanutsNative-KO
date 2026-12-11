@@ -1,0 +1,43 @@
+Unsigned kit, not checked by the project	미서명 키트 · 프로젝트에서 검증하지 않음
+Built with an unsigned kit. Allow unsigned build kits is off: rebuild with a signed kit	미서명 키트로 빌드됨. 미서명 키트 허용이 꺼져 있으므로 서명된 키트로 다시 빌드하세요
+An unsigned build kit is a kit file no Peanuts Native release names, from someone else or made by you. The project has not checked it. 	미서명 빌드 키트는 공식 Peanuts Native 릴리스에 등록되지 않은 다른 사람이 만들었거나 직접 만든 키트입니다. 프로젝트에서 검증하지 않았습니다. 
+It can make that game build or play wrongly. It cannot bring code or code patches, but it can change where the app's own hooks sit in that game's code, 	게임이 잘못 빌드되거나 실행될 수 있습니다. 코드나 코드 패치를 포함할 수는 없지만 게임 코드에서 앱의 후크가 적용되는 위치를 바꿀 수 있습니다. 
+for that game only. Each kit file asks before it is used, 	해당 게임에만 적용됩니다. 각 키트 파일은 사용 전에 확인을 요청하며 
+and games that use one say Unsigned kit on their card, their page and in their logs.	사용하는 게임은 카드, 게임 페이지 및 로그에 미서명 키트로 표시됩니다.
+Allow unsigned build kits	미서명 빌드 키트 허용
+Off: only kits a release names. 	끄기: 릴리스에 등록된 키트만 사용합니다. 
+Remove unsigned kits	미서명 키트 제거
+1 game has one	게임 1개에 있음
+ games have one	개 게임에 있음
+Remove unsigned kits?	미서명 키트를 제거하시겠습니까?
+Games that build with one take their signed kit again. A game only an unsigned kit adds is no longer listed from the next start. Builds stay.	미서명 키트를 쓰던 게임은 서명된 키트를 다시 사용합니다. 미서명 키트로만 추가된 게임은 다음 실행부터 목록에서 사라집니다. 기존 빌드는 유지됩니다.
+Unsigned build kits off	미서명 빌드 키트 꺼짐
+The unsigned kits stay on this phone, unused. Games that built with one need a signed kit: rebuild them. A game only an unsigned kit 	미서명 키트는 기기에 남지만 사용하지 않습니다. 해당 키트로 빌드한 게임은 서명된 키트로 다시 빌드해야 합니다. 미서명 키트로만 
+adds is not supported from the next start of the app.	추가된 게임은 다음 앱 실행부터 지원하지 않습니다.
+Allow unsigned build kits?	미서명 빌드 키트를 허용하시겠습니까?
+Unsigned build kit, not checked by the project	미서명 빌드 키트 · 프로젝트에서 검증하지 않음
+Built with an unsigned build kit: needs a signed kit	미서명 빌드 키트로 빌드됨 · 서명된 키트 필요
+What's new in the build kit. 	빌드 키트의 변경 사항입니다. 
+Unsigned build kit used. You said yes to this file before.	미서명 빌드 키트를 사용합니다. 이전에 승인한 파일입니다.
+a kit file	키트 파일
+Version: 	버전: 
+This app version does not include this game. The kit adds it, listed from the next start of the app. 	현재 앱 버전에는 이 게임이 없습니다. 키트로 추가하며 다음 실행부터 표시됩니다. 
+Builds of this game use this kit instead of the signed one, and may change how it plays. 	이 게임을 빌드할 때 서명된 키트 대신 이 키트를 사용하므로 실행 방식이 달라질 수 있습니다. 
+Use an unsigned build kit?	미서명 빌드 키트를 사용하시겠습니까?
+Use this kit	이 키트 사용
+Unsigned build kit used. Close and open the app to see 	미서명 빌드 키트를 사용합니다. 앱을 다시 열면 표시됩니다: 
+Unsigned build kit used. Builds of 	미서명 빌드 키트를 사용합니다. 대상 게임: 
+ use it.	.
+Unsigned kit	미서명 키트
+Needs a signed kit	서명된 키트 필요
+ needs a signed kit	 · 서명된 키트 필요
+It was built with an unsigned build kit, and Allow unsigned build kits is off. Rebuild it with its signed kit, or turn unsigned kits on again 	미서명 빌드 키트로 빌드했으나 현재 허용이 꺼져 있습니다. 서명된 키트로 다시 빌드하거나 다음 설정에서 미서명 키트를 켜세요: 
+in Settings › App › Build kits. Nothing was deleted.	설정 → 앱 → 빌드 키트. 삭제된 항목은 없습니다.
+Rebuild code	코드 다시 빌드
+Update shaders makes its shaders again and keeps its code.	셰이더 업데이트는 코드를 유지하고 셰이더만 다시 만듭니다.
+Rebuild code rewrites its code and keeps its shaders.	코드 다시 빌드는 셰이더를 유지하고 코드만 다시 만듭니다.
+Rebuild now keeps what did not change.	지금 다시 빌드는 변경되지 않은 부분을 유지합니다.
+Peanuts Online	Peanuts 온라인
+Everything about playing this game over the internet: online play with Nextendo, who plays, and why it may be off.	Nextendo 온라인 플레이, 플레이할 사용자 및 비활성화 사유 등 이 게임의 인터넷 플레이 설정입니다.
+The touch buttons for this game: its own Show, Size, sticks and layout. What is not set here follows Settings.	이 게임의 터치 버튼 표시 조건, 크기, 스틱 및 배치를 설정합니다. 여기서 지정하지 않은 항목은 전체 설정을 따릅니다.
+Connect to the internet first	먼저 인터넷에 연결하세요

@@ -1,0 +1,202 @@
+On-screen controller	화면 터치 컨트롤러
+Layout, when it shows, size, opacity and vibration	배치, 표시 조건, 크기, 불투명도 및 진동
+Ignore PCs	PC 연결 표시 무시
+In game	게임 내
+Match main screen brightness	주 화면 밝기에 맞추기
+Place in games	게임 내 표시 위치
+Frame rate	프레임 속도
+Folders, builds and space	폴더, 빌드 및 저장 공간
+Driver, picture and speed	드라이버, 화면 및 속도
+Buttons, touch and controller	버튼, 터치 및 컨트롤러
+Companion, TV and rotation	보조 화면, TV 및 회전
+Look, feel and updates	화면 모양, 동작 및 업데이트
+Checks, log and answers	검사, 로그 및 도움말
+Advanced and testing	고급 및 시험 기능
+The app, credits and licenses	앱 정보, 제작진 및 라이선스
+Each player and the controller on it: its button mapping, the set-up, sticks and rumble. Kept for each controller.	각 플레이어의 컨트롤러 버튼 배치, 초기 설정, 스틱 및 진동을 설정합니다. 컨트롤러별로 저장됩니다.
+The touch controls over the game: their layout, when they show, their size and opacity, and vibration.	게임 화면 위에 표시되는 터치 컨트롤러의 배치, 표시 조건, 크기, 불투명도 및 진동을 설정합니다.
+While a companion shows, its screen follows the brightness of the main screen. Off leaves each screen's brightness to Android, so the second screen keeps its own. From the next game start.	보조 화면을 표시하는 동안 주 화면의 밝기에 맞춥니다. 끄면 각 화면의 밝기를 Android가 따로 관리합니다. 다음 게임 실행부터 적용됩니다.
+Short messages over the game and in the app, like when the second screen hides or comes back. Off shows none.	보조 화면이 숨겨지거나 다시 나타날 때처럼 게임과 앱 위에 짧은 알림을 표시합니다. 끄면 표시하지 않습니다.
+Short messages over the game and in the app, like when the second screen hides or comes back.	보조 화면이 숨겨지거나 다시 나타날 때처럼 게임과 앱 위에 짧은 알림을 표시합니다.
+Where pop-ups show in a game. At the top they come down from the top edge, at the bottom left and right they slide in from that side. Short ones stack away from the edge, the newest nearest it; a longer one shows alone. In the app they always show at the top center, joined into one.	게임 내 팝업 위치입니다. 위쪽에서는 위에서 내려오고, 왼쪽 또는 오른쪽 아래에서는 옆으로 들어옵니다. 짧은 알림은 최신 알림이 가장자리에 가깝게 쌓이고 긴 알림은 단독으로 표시됩니다. 앱에서는 위쪽 가운데에 하나로 모아 표시합니다.
+How long a pop-up stays before it goes. A warning stays half as long again. With TalkBack on, as long as Android's accessibility timeout asks.	팝업 표시 시간입니다. 경고는 1.5배 오래 표시합니다. TalkBack 사용 시 Android 접근성 설정의 표시 시간을 따릅니다.
+The companion's screen follows the main screen's brightness	보조 화면의 밝기를 주 화면에 맞춥니다
+Your own background, colours and parts.	나만의 배경, 색상 및 구성 요소입니다.
+The background, the colours and the look of every part. Games never change.	배경, 색상 및 각 부분의 모양을 바꿉니다. 게임에는 영향을 주지 않습니다.
+A tap uses the theme at once; Custom opens its own page. Classic is the app's own look.	누르면 바로 적용됩니다. 사용자 지정은 별도 설정 화면을 엽니다. 클래식은 앱의 기본 모양입니다.
+Glass	유리
+Lens	렌즈
+ has no background for glass to bend.	에는 유리 효과를 적용할 배경이 없습니다.
+Panels of clear glass that bend your theme's background, a gliding focus ring and soft springs.	테마 배경을 굴절시키는 투명 유리 패널, 부드럽게 이동하는 선택 테두리 및 탄력 있는 움직임입니다.
+Panels	패널
+Frosted and glass panels also round the buttons and move with a soft spring. Glass shows your background through them; the Theme page's Glass switch gives it to Custom too.	반투명 및 유리 패널은 버튼을 둥글게 만들고 부드럽게 움직입니다. 유리 패널은 배경을 비춰 보여줍니다. 테마 화면의 유리 스위치로 사용자 지정 테마에도 적용할 수 있습니다.
+Solid	불투명
+Frosted	반투명
+Corners	모서리
+Standard	기본
+Round	둥글게
+Square	각지게
+Controller focus	컨트롤러 선택 표시
+Gliding ring	이동하는 테두리
+Clear glass panels that bend the light flowing behind them.	뒤에서 흐르는 빛을 굴절시키는 투명 유리 패널입니다.
+Something worked	작업이 완료됐습니다
+A warning stays longer	경고는 더 오래 표시됩니다
+A pop-up can have a second line	팝업에는 두 번째 줄도 표시할 수 있습니다
+Quieter, under it	아래에 작게 표시됩니다
+This one waited its turn	이 알림은 순서를 기다렸습니다
+Weak connection	연결 불안정
+Do not unplug	케이블을 분리하지 마세요
+. Do not unplug.	. 케이블을 분리하지 마세요.
+On your PC	PC에서 진행 중
+The PC is getting it ready	PC에서 준비하고 있습니다
+. The PC is getting it ready	. PC에서 준비하고 있습니다
+Get it	받기
+Get 	받기: 
+ from the PC	 · PC에서
+Get the update from the PC	PC에서 업데이트 받기
+An update	업데이트
+No PC has connected yet	아직 연결된 PC가 없습니다
+today 	오늘 
+Last PC: 	최근 PC: 
+Website	웹사이트
+Name, short name or title ID	이름, 약칭 또는 타이틀 ID
+Search the games	게임 검색
+Clear the search	검색 지우기
+No game this app includes has that title ID. The list holds every game it builds.	이 앱에 해당 타이틀 ID의 게임이 없습니다. 목록에는 빌드할 수 있는 모든 게임이 표시됩니다.
+No game matches “	일치하는 게임이 없습니다: “
+ Try a short name or the title ID on your file.	 약칭이나 파일의 타이틀 ID로 검색해 보세요.
+Close matches	비슷한 결과
+In your library	내 라이브러리에 있음
+Not in your library	내 라이브러리에 없음
+Not in your library.	내 라이브러리에 없습니다.
+In your library, 	내 라이브러리에 있음, 
+This file is the base game. This app builds it.	이 파일은 본편이며 이 앱에서 빌드할 수 있습니다.
+This file is the base game.	이 파일은 본편입니다.
+This file is update 	이 파일의 업데이트 버전: 
+. This app builds it.	. 이 앱에서 빌드할 수 있습니다.
+This file is an update this app does not build. Dump update 	이 파일은 지원하지 않는 업데이트입니다. 다음 업데이트를 덤프하세요: 
+Found by its short name 	약칭으로 찾음: 
+Also known as 	다른 이름: 
+Found by its title ID	타이틀 ID로 찾음
+This title ID is its update	이 타이틀 ID는 업데이트입니다
+This title ID is a DLC of it	이 타이틀 ID는 DLC입니다
+About, Games	앱 정보 · 게임
+What you need	필요한 파일
+The base game, title ID 	본편 · 타이틀 ID: 
+The base game and update 	본편 및 업데이트 
+Title IDs	타이틀 ID
+Supported	지원됨
+Newest change, 	최근 변경: 
+Search	검색
+Letter	글자
+A name or part of one in any order, a short name like SMO or BotW, a title ID, or the name of your file with its version.	순서에 관계없이 이름의 일부, SMO나 BotW 같은 약칭, 타이틀 ID 또는 버전이 포함된 파일 이름으로 검색합니다.
+Keyboard	키보드
+game %.0f fps	게임 %.0f fps
+Continue the game	게임 계속하기
+Brightness	밝기
+Checking your games.	게임을 확인하고 있습니다.
+Checking your built games: 	빌드된 게임 확인 중: 
+1 supported game matches	지원 게임 1개가 일치합니다
+ supported games match	개의 지원 게임이 일치합니다
+Show it	표시
+Show them	표시
+ is built. 	 빌드가 완료됐습니다. 
+ Your game files and saves stay as they are.	 게임 파일과 저장 데이터는 유지됩니다.
+Title ID 	타이틀 ID 
+ copied.	 복사됨.
+Open game page	게임 페이지 열기
+Add game files	게임 파일 추가
+Your files have an update this app does not build	지원하지 않는 업데이트가 포함되어 있습니다
+Dump update 	다음 업데이트를 덤프하세요: 
+ (title ID 	 (타이틀 ID 
+) and add it, then build again.	)을 추가한 후 다시 빌드하세요.
+Brought by	기여자
+The base game	본편
+. No update.	. 업데이트 없음.
+, no update.	, 업데이트 없음.
+ is the newest.	이(가) 최신 버전입니다.
+ Without it, the base game builds too.	 없어도 본편을 빌드할 수 있습니다.
+Optional. DLC you own goes with the game into the build.	선택 사항입니다. 보유한 DLC를 게임과 함께 빌드할 수 있습니다.
+Your files	내 파일
+The base game and an update	본편 및 업데이트
+How it runs	실행 정보
+Still being brought up on Android	Android 지원 개발 중
+It may stop or draw wrongly on any device.	기기에 관계없이 중단되거나 화면이 잘못 표시될 수 있습니다.
+The Readiness check in Settings, Help says what this device has.	설정 → 도움말 → 준비 상태 검사에서 이 기기의 상태를 확인할 수 있습니다.
+On the second screen while you play, from Settings, Screens.	설정 → 화면에서 활성화하면 플레이 중 두 번째 화면에 표시됩니다.
+Tested between two devices on the same Wi-Fi.	같은 Wi-Fi에 연결된 두 기기에서 시험했습니다.
+Mod kit: 	모드 키트: 
+Add the mod in the game's Mods & Cheats, the build kit makes it run.	게임의 모드 및 치트에서 모드를 추가하면 빌드 키트가 적용합니다.
+Cheats come with it	치트 포함
+Turn them on in the game's Mods & Cheats.	게임의 모드 및 치트에서 활성화하세요.
+Frame rate cap, in the game's Graphics.	게임의 그래픽 설정에서 프레임 속도를 제한합니다.
+Display Fill	화면 채우기
+Not tested on this game yet.	이 게임에서는 아직 시험하지 않았습니다.
+The picture takes the shape of your screen.	기기 화면 비율에 맞춥니다.
+A game option of its own	게임 전용 옵션 1개
+ game options of its own	개의 게임 전용 옵션
+In the game's Game options.	게임의 게임 옵션에서 설정합니다.
+Known issues	알려진 문제
+None listed	등록된 항목 없음
+Reports from players are on GitHub.	사용자 제보는 GitHub에서 확인할 수 있습니다.
+Reports on GitHub	GitHub 제보
+Reports on GitHub, opens the browser	GitHub 제보 · 브라우저에서 열기
+Dump the base game. This app builds it without an update.	본편을 덤프하세요. 업데이트 없이 빌드할 수 있습니다.
+Dump the base game and one of its updates. Their title IDs differ in the last three digits only: 000 is the game, 800 its update.	본편과 업데이트 하나를 덤프하세요. 타이틀 ID는 마지막 세 자리만 다릅니다. 본편은 000, 업데이트는 800입니다.
+Copy title ID	타이틀 ID 복사
+All versions	모든 버전
+GPU load, clock and time a frame	GPU 사용률, 클럭 및 프레임 시간
+Power draw (W)	소비 전력(W)
+CPU clock	CPU 클럭
+App theme	앱 테마
+Red and blue	빨강과 파랑
+Four colors	네 가지 색상
+My layout	내 배치
+This layout was made by a newer version of Peanuts. Update the app to use it.	더 새로운 Peanuts 버전에서 만든 배치입니다. 앱을 업데이트하세요.
+This file is not an on-screen controller layout.	화면 터치 컨트롤러 배치 파일이 아닙니다.
+This layout cannot be used: 	이 배치를 사용할 수 없습니다: 
+This file is neither a Peanuts controller (.pnc) nor a RetroArch overlay.	Peanuts 컨트롤러(.pnc) 또는 RetroArch 오버레이 파일이 아닙니다.
+This RetroArch overlay places its buttons in pixels of its picture. Only overlays with normalized positions can be read.	이 RetroArch 오버레이는 이미지의 픽셀 좌표로 버튼을 배치합니다. 정규화된 좌표를 사용하는 오버레이만 읽을 수 있습니다.
+This RetroArch overlay has no buttons of a controller.	이 RetroArch 오버레이에는 컨트롤러 버튼이 없습니다.
+Connect to a Wi-Fi network or turn on a phone's hotspot first. Others join you there.	먼저 Wi-Fi에 연결하거나 휴대전화 핫스폿을 켜세요. 다른 플레이어도 같은 네트워크에 연결해야 합니다.
+Rooms nearby	주변 대기실
+For a room the list does not show	목록에 없는 대기실
+Everyone needs the same Wi-Fi. If a room does not show up, a phone's hotspot works.	모두 같은 Wi-Fi에 연결해야 합니다. 대기실이 보이지 않으면 휴대전화 핫스폿을 사용해 보세요.
+Not open	열리지 않음
+Other mods	다른 모드
+Other Peanuts	다른 Peanuts
+Your room code. Others type it under Join a room.	내 대기실 코드입니다. 다른 플레이어가 대기실 참가 화면에 입력합니다.
+Ready for local play	로컬 플레이 준비 완료
+Checking this game's mods for local play	로컬 플레이용 모드를 확인하고 있습니다
+Create or join a room in the game's local play.	게임 내 로컬 플레이에서 대기실을 만들거나 참가하세요.
+Not in a local room	로컬 대기실에 참가하지 않음
+Adding mods	모드 추가 중
+Adding a mod	모드 추가 중
+It shows in the game's Mods & Cheats when it is done.	완료되면 게임의 모드 및 치트에 표시됩니다.
+The mod is still being added. It shows in the game's Mods & Cheats when it is done.	아직 모드를 추가하고 있습니다. 완료되면 게임의 모드 및 치트에 표시됩니다.
+Nothing added	추가된 항목 없음
+This share holds no file. Share a mod's zip with Peanuts Native.	공유된 파일이 없습니다. 모드 ZIP 파일을 Peanuts Native로 공유하세요.
+This file is not a zip, so nothing was added. Share a mod's zip with Peanuts Native.	ZIP 파일이 아니므로 추가하지 않았습니다. 모드 ZIP 파일을 Peanuts Native로 공유하세요.
+This zip cannot be read. It may be damaged or still downloading. Nothing was added.	ZIP을 읽을 수 없습니다. 손상되었거나 아직 다운로드 중일 수 있습니다. 추가하지 않았습니다.
+No game is built yet. A mod goes into a game's build: build the game once, then add the mod again.	빌드된 게임이 없습니다. 먼저 게임을 한 번 빌드한 후 모드를 다시 추가하세요.
+This zip	이 ZIP
+ is a mod for 	 모드의 대상: 
+It is added to the game's Mods & Cheats and is on from the game's next start.	게임의 모드 및 치트에 추가되며 다음 실행부터 적용됩니다.
+Add mod	모드 추가
+Another game	다른 게임
+Which game is 	대상 게임 선택: 
+this mod	이 모드
+Adding to 	추가 중: 
+Mod added	모드 추가됨
+There is not enough free space to read this zip. Free up space, then share it again.	ZIP을 읽을 공간이 부족합니다. 공간을 확보한 후 다시 공유하세요.
+Reading the zip…	ZIP 읽는 중…
+Picture saved	사진 저장됨
+The picture was not saved. Try again.	사진을 저장하지 못했습니다. 다시 시도하세요.
+Cannot switch game	게임을 전환할 수 없음
+The game is no longer on Home.	홈에 해당 게임이 없습니다.
+Not supported yet	아직 지원하지 않음
+That SD card or USB drive is not readable yet. Wait a moment, then pick the folder again.	아직 SD 카드 또는 USB 드라이브를 읽을 수 없습니다. 잠시 후 폴더를 다시 선택하세요.
+Fill: not available for this version of the game yet	화면 채우기: 아직 이 게임 버전에서 지원하지 않음
+Fill: not available for this game yet	화면 채우기: 아직 이 게임에서 지원하지 않음
+Missing	없음
+Look	모양

@@ -1,0 +1,67 @@
+package dev.nxnative.android;
+
+import android.app.Application;
+import dev.peanuts.update.ApkCheck;
+import dev.peanuts.update.Problem;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+import java.util.*;
+import static org.junit.Assert.*;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk=34,application=Application.class)
+public class KoreanUpdaterTest {
+    private final UpdateCheck.Source source=UpdateCheck.github(UpdateCheck.KOREAN_REPO);
+    private final String digest="sha256:"+"a".repeat(64);
+    private UpdateCheck.Asset asset(String name,String sha) {
+        return new UpdateCheck.Asset(name,"https://github.com/sistermeats/PeanutsNative-KO/releases/download/v0.2.0.2/"+name,36000000,sha);
+    }
+    private UpdateCheck.Release release(String tag,UpdateCheck.Asset... assets) {
+        return new UpdateCheck.Release(tag,false,false,"한글판 수정",Arrays.asList(assets),source);
+    }
+    @Test public void onlyKoreanDistributionIsConfigured() {
+        Application app=RuntimeEnvironment.getApplication();
+        List<UpdateCheck.Source> sources=Updater.sources(app);
+        assertEquals(1,sources.size());
+        assertEquals("https://api.github.com/repos/sistermeats/PeanutsNative-KO/releases?per_page=10",sources.get(0).api);
+        assertTrue(Updater.available(app));
+    }
+    @Test public void updateRevisionDoesNotChangeBuildKitVersion() {
+        assertEquals("0.2.0",BuildConfig.VERSION_NAME);
+        assertEquals("0.2.0.1",Updater.version(RuntimeEnvironment.getApplication()));
+    }
+    @Test public void revisionWithinSameUpstreamVersionIsOffered() {
+        UpdateCheck.Release r=release("v0.2.0.2",asset("PeanutsNative_0.2.0_KO_v2.apk",digest));
+        assertNotNull(UpdateCheck.pick(Collections.singletonList(r),UpdateCheck.appVersion("0.2.0.1")));
+        assertNull(UpdateCheck.pick(Collections.singletonList(r),UpdateCheck.appVersion("0.2.0.2")));
+    }
+    @Test public void upstreamApkIsNotChosenEvenIfUploadedBesideKoreanApk() {
+        UpdateCheck.Asset ko=asset("PeanutsNative_0.2.0_KO_v2.apk",digest);
+        UpdateCheck.Release r=release("v0.2.0.2",asset("PeanutsNative-0.2.0.apk",digest),ko);
+        assertSame(ko,UpdateCheck.apk(r));
+    }
+    @Test public void koreanFeedRequiresSha256AndHttps() {
+        assertNull(UpdateCheck.apk(release("v0.2.0.2",asset("PeanutsNative_0.2.0_KO_v2.apk",null))));
+        assertNull(UpdateCheck.apk(release("v0.2.0.2",asset("PeanutsNative_0.2.0_KO_v2.apk","sha256:bad"))));
+        UpdateCheck.Asset insecure=new UpdateCheck.Asset("PeanutsNative_0.2.0_KO_v2.apk","http://github.com/example.apk",10,digest);
+        assertNull(UpdateCheck.apk(release("v0.2.0.2",insecure)));
+    }
+    private void rejected(ApkCheck.Facts candidate,Problem.Why reason) throws Exception {
+        try {
+            ApkCheck.check(candidate,new ApkCheck.Facts("dev.nxnative.android.peanutsko",11101,Collections.singleton("ko-cert")));
+            fail("Candidate must be rejected");
+        } catch(Problem e) { assertEquals(reason,e.why); }
+    }
+    @Test public void installRejectsOtherPackageCertificateAndDowngrade() throws Exception {
+        rejected(new ApkCheck.Facts("dev.nxnative.android.peanuts",11102,Collections.singleton("ko-cert")),Problem.Why.OTHER_APP);
+        rejected(new ApkCheck.Facts("dev.nxnative.android.peanutsko",11102,Collections.singleton("upstream-cert")),Problem.Why.OTHER_SIGNER);
+        rejected(new ApkCheck.Facts("dev.nxnative.android.peanutsko",11002,Collections.singleton("ko-cert")),Problem.Why.OLDER);
+    }
+    @Test public void sameKoreanPackageAndSignerCanUpdate() throws Exception {
+        ApkCheck.check(new ApkCheck.Facts("dev.nxnative.android.peanutsko",11102,Collections.singleton("ko-cert")),
+                new ApkCheck.Facts("dev.nxnative.android.peanutsko",11101,Collections.singleton("ko-cert")));
+    }
+}

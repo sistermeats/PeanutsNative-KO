@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Prepare the Korean frontend using the pinned official source and APK payload."""
+import argparse
+import json
+import re
+import shutil
+import zipfile
+from pathlib import Path
+import tree_sitter
+import tree_sitter_java
+
+ROOT = Path(__file__).resolve().parents[1]
+PARSER = tree_sitter.Parser(tree_sitter.Language(tree_sitter_java.language()))
+
+
+def replace_once(text, old, new):
+    if text.count(old) != 1:
+        raise ValueError(f'Expected one match: {old[:100]} ({text.count(old)})')
+    return text.replace(old, new, 1)
+
+
+def display_calls(path):
+    code = path.read_bytes()
+    tree = PARSER.parse(code)
+    edits = []
+    def visit(node):
+        if node.type == 'method_invocation':
+            name = node.child_by_field_name('name')
+            args = node.child_by_field_name('arguments')
+            obj = node.child_by_field_name('object')
+            method = code[name.start_byte:name.end_byte].decode() if name else ''
+            arguments = args.named_children if args else []
+            index = None
+            if method in {'setTitle','setMessage','setPositiveButton','setNegativeButton','setNeutralButton','setHint','setContentDescription'}:
+                index = 0
+                if method == 'setHint' and obj is None and path.name == 'BottomPanel.java':
+                    index = None  # This is the panel's boolean visibility method.
+            elif method == 'makeText' and obj and code[obj.start_byte:obj.end_byte].decode().endswith('Toast'):
+                index = 1
+            elif method == 'drawText' and len(arguments) == 4:
+                # Canvas labels bypass TextViews (touch editor, controller drawing).
+                arg = arguments[0]
+                edits.append((arg.start_byte, arg.end_byte, b'Korean.s(' + code[arg.start_byte:arg.end_byte] + b')'))
+                return
+            if index is not None and len(arguments) > index:
+                arg = arguments[index]
+                # A parent display call is enough; avoid overlapping source edits.
+                edits.append((arg.start_byte, arg.end_byte, b'Korean.t(' + code[arg.start_byte:arg.end_byte] + b')'))
+                for child in node.named_children:
+                    if child != args:
+                        visit(child)
+                return
+        if node.type == 'object_creation_expression':
+            typ = node.child_by_field_name('type')
+            if typ and code[typ.start_byte:typ.end_byte] in (b'AlertDialog.Builder', b'android.app.AlertDialog.Builder'):
+                edits.append((typ.start_byte, typ.end_byte, b'Korean.Builder'))
+        for child in node.named_children:
+            visit(child)
+    visit(tree.root_node)
+    for start, end, value in sorted(edits, reverse=True):
+        code = code[:start] + value + code[end:]
+    text = code.decode()
+    if edits and not text.startswith('package dev.nxnative.android;'):
+        text = re.sub(r'^(package [^;]+;)', r'\1\nimport dev.nxnative.android.Korean;', text, count=1)
+    path.write_text(text)
+    return len(edits)
+
+
+def prepare(upstream, official, config, dest):
+    if dest.exists():
+        raise ValueError('Destination must be a new directory')
+    shutil.copytree(upstream, dest, ignore=shutil.ignore_patterns('.git','__pycache__'))
+    app = dest/'android/app'
+    src = app/'src/main/java'
+    modified = sum(display_calls(f) for root in [src, app/'src/ondevice/java'] for f in root.rglob('*.java'))
+    for relative, filename in [('dev/nxnative/android/Korean.java','Korean.java'),('dev/peanuts/update/KoreanInstallGuard.java','KoreanInstallGuard.java')]:
+        shutil.copy2(ROOT/'localization'/filename, src/relative)
+    f = src/'dev/nxnative/android/NxApp.java'
+    f.write_text(replace_once(f.read_text(),'        super.onCreate();','        super.onCreate();\n        Korean.install(this);'))
+    for relative in ['dev/nxnative/android/Ui.java','dev/peanuts/ui/PUi.java']:
+        f = src/relative
+        f.write_text(f.read_text().replace('t.setText(s);','t.setText(Korean.t(s));'))
+    f = src/'dev/peanuts/ui/Sheet.java'
+    f.write_text(replace_once(f.read_text(),'        PARTS.put(d, laid);','        Korean.watch(d.getWindow().getDecorView());\n        PARTS.put(d, laid);'))
+    f = src/'dev/peanuts/ui/SettingsPage.java'
+    text = f.read_text().replace('String.valueOf(((TextView) v).getText())','Korean.original(((TextView) v).getText())').replace('String.valueOf(((TextView) col.getChildAt(0)).getText())','Korean.original(((TextView) col.getChildAt(0)).getText())')
+    if 'import dev.nxnative.android.Korean;' not in text:
+        text = text.replace('package dev.peanuts.ui;','package dev.peanuts.ui;\nimport dev.nxnative.android.Korean;',1)
+    f.write_text(text)
+    for relative in ['dev/peanuts/ui/GamePage.java','dev/peanuts/overlay/HudSettings.java','dev/peanuts/ui/LibraryFolders.java']:
+        f = src/relative
+        text = f.read_text()
+        # These labels are compared with upstream English keys after rendering.
+        for expression in ['((TextView) v).getText()', '((CheckBox) v).getText()', 'b.getText()', '((TextView) ((LinearLayout) ((LinearLayout) row).getChildAt(1)).getChildAt(0)).getText()']:
+            text = text.replace('String.valueOf('+expression+')','Korean.original('+expression+')')
+        if 'import dev.nxnative.android.Korean;' not in text:
+            text = re.sub(r'^(package [^;]+;)', r'\1\nimport dev.nxnative.android.Korean;', text, count=1)
+        f.write_text(text)
+    f = src/'dev/peanuts/ui/Popups.java'
+    text = f.read_text().replace('push(kind, text, line == null || line.isEmpty() ? null : line,','push(kind, Korean.s(text), line == null || line.isEmpty() ? null : Korean.s(line),')
+    if 'import dev.nxnative.android.Korean;' not in text:
+        text = text.replace('package dev.peanuts.ui;','package dev.peanuts.ui;\nimport dev.nxnative.android.Korean;',1)
+    f.write_text(text)
+    f = src/'dev/nxnative/android/Updater.java'
+    text = replace_once(f.read_text(),'    static List<UpdateCheck.Source> sources(Context c) {','    static List<UpdateCheck.Source> sources(Context c) {\n        if (BuildConfig.APPLICATION_ID.equals("dev.nxnative.android.peanutsko")) return java.util.Collections.singletonList(UpdateCheck.github(UpdateCheck.KOREAN_REPO));')
+    text = replace_once(text,'static String version(Context c) { return override(c).getOrDefault("version", BuildConfig.VERSION_NAME); }','static String version(Context c) { return BuildConfig.APPLICATION_ID.equals("dev.nxnative.android.peanutsko") ? BuildConfig.KO_UPDATE_VERSION : override(c).getOrDefault("version", BuildConfig.VERSION_NAME); }')
+    text = text.replace('UpdateCheck.appVersion(dev.nxnative.android.BuildConfig.VERSION_NAME)','UpdateCheck.appVersion(version(app))')
+    text = replace_once(text,'    private static void install(Activity a, File apk) {','''    private static void install(Activity a, File apk) {
+        if (BuildConfig.APPLICATION_ID.equals("dev.nxnative.android.peanutsko")) {
+            try { dev.peanuts.update.KoreanInstallGuard.check(a, apk); }
+            catch (dev.peanuts.update.Problem error) {
+                pending = null;
+                msg(a, "한글판 업데이트 확인 실패", error.getMessage());
+                return;
+            }
+        }''')
+    f.write_text(text)
+    f = src/'dev/nxnative/android/UpdateCheck.java'
+    text = replace_once(f.read_text(),'    static final String REPO = "igawa6/peanuts-native";','    static final String REPO = "igawa6/peanuts-native";\n    static final String KOREAN_REPO = "sistermeats/PeanutsNative-KO";')
+    text = replace_once(text,'            if (BAD_DIGEST.equals(sha256(a.digest))) continue;','''            if (BAD_DIGEST.equals(sha256(a.digest))) continue;
+            if (r.source != null && r.source.api.startsWith("https://api.github.com/repos/" + KOREAN_REPO + "/releases?")) {
+                if (!a.name.matches("PeanutsNative_[0-9.]+_KO_v[0-9]+(?:_[A-Za-z0-9]+)?\\\\.apk") || sha256(a.digest) == null) continue;
+            }''')
+    f.write_text(text)
+    # The official BuildConfig contains the exact registry and compatibility values.
+    text = config.read_text().replace('/* JADX INFO: loaded from: classes.dex */\n','')
+    text = replace_once(text,'APPLICATION_ID = "dev.nxnative.android.peanuts"','APPLICATION_ID = "dev.nxnative.android.peanutsko"')
+    text = replace_once(text,'VERSION_CODE = 200000','VERSION_CODE = 20001')
+    text = replace_once(text,'public final class BuildConfig {','public final class BuildConfig {\n    public static final String KO_UPDATE_VERSION = "0.2.0.1";')
+    (src/'dev/nxnative/android/BuildConfig.java').write_text(text)
+    # Copy each official asset and native library without modification.
+    assets = app/'src/main/assets'
+    native = app/'src/main/jniLibs'
+    with zipfile.ZipFile(official) as z:
+        for entry in z.infolist():
+            if entry.is_dir(): continue
+            if entry.filename.startswith('assets/'):
+                target = assets/entry.filename[len('assets/'):]
+            elif entry.filename.startswith('lib/'):
+                target = native/entry.filename[len('lib/'):]
+            else: continue
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(z.read(entry))
+    shutil.copy2(ROOT/'localization/korean-ui.json',assets/'korean-ui.json')
+    shutil.copy2(app/'build.gradle',app/'build.upstream.gradle')
+    shutil.copy2(ROOT/'tools/frontend.gradle',app/'build.gradle')
+    (app/'gradle.properties').write_text('org.gradle.jvmargs=-Xmx3g\nandroid.useAndroidX=true\norg.gradle.workers.max=4\n')
+    tests = app/'src/test/java/dev/nxnative/android'
+    tests.mkdir(parents=True,exist_ok=True)
+    for f in (ROOT/'localization').glob('*Test.java'):
+        shutil.copy2(f,tests/f.name)
+    shutil.copy2(ROOT/'KOREAN-BUILD.md',dest/'KOREAN-BUILD.md')
+    (app/'gradlew').chmod(0o755)
+    return {'display_hooks':modified,'source':str(dest),'translation_entries':len(json.loads((assets/'korean-ui.json').read_text()))}
+
+
+if __name__ == '__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('--upstream',type=Path,required=True)
+    p.add_argument('--official-apk',type=Path,required=True)
+    p.add_argument('--official-config',type=Path,required=True)
+    p.add_argument('--dest',type=Path,required=True)
+    a=p.parse_args()
+    print(json.dumps(prepare(a.upstream,a.official_apk,a.official_config,a.dest),indent=2))

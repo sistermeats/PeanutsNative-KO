@@ -1,0 +1,284 @@
+None connected	연결된 기기 없음
+ connected	개 연결됨
+No controller connected. Buttons, set-up, sticks and rumble for each one	연결된 컨트롤러가 없습니다. 컨트롤러별 버튼, 초기 설정, 스틱 및 진동을 설정합니다
+1 connected: 	1개 연결됨: 
+ connected: 	개 연결됨: 
+ is player 	 · 플레이어 
+No controller	컨트롤러 없음
+Connect a controller by Bluetooth or USB, then press any button on it.	Bluetooth 또는 USB로 컨트롤러를 연결한 후 아무 버튼이나 누르세요.
+Connected, not playing	연결됨 · 플레이어 미지정
+Not set up yet	아직 설정하지 않음
+Games that ask for players open the Players window at their start. What it decides there counts for that game.	플레이어를 선택해야 하는 게임은 시작할 때 플레이어 창을 엽니다. 해당 게임에서는 그 창의 선택이 적용됩니다.
+Press anything to test it. What you press lights up.	아무 버튼이나 눌러 시험하세요. 누른 버튼에 불이 들어옵니다.
+Rumble to find	진동으로 찾기
+Test every button	모든 버튼 시험
+Every press only lights up, also B, L and R	B, L, R을 포함해 누른 버튼에 불만 들어옵니다
+Controller type	컨트롤러 종류
+Set up again	다시 설정
+Press each button once	각 버튼을 한 번씩 누르세요
+Not set up yet. Press each button once, about a minute	아직 설정하지 않았습니다. 각 버튼을 한 번씩 누르세요. 약 1분 걸립니다
+Sticks	스틱
+Dead zone 	데드존 
+Not while the AYN Thor's mapping service passes it on	AYN Thor 매핑 서비스를 거치는 동안 사용할 수 없음
+Not on this controller	이 컨트롤러에서는 지원하지 않음
+Rumble in games	게임 내 진동
+For every controller, and the phone without one. A game can turn it off for itself.	모든 컨트롤러와 컨트롤러가 없는 휴대전화에 적용됩니다. 게임별로 끌 수 있습니다.
+Button mapping for every game	모든 게임의 버튼 배치
+Custom. Each controller's own buttons go over it	사용자 지정 · 컨트롤러별 버튼 설정이 우선 적용됩니다
+Default. Each controller's own buttons go over it	기본 · 컨트롤러별 버튼 설정이 우선 적용됩니다
+No controller. Connect one, then press any button on it.	컨트롤러가 없습니다. 연결한 후 아무 버튼이나 누르세요.
+, no controller	, 컨트롤러 없음
+Handheld, the console's own controls	휴대 모드 · 기기 자체 컨트롤러
+Pro Controller. One Joy-Con alone has half the buttons: skip the others in the set-up.	Pro 컨트롤러입니다. Joy-Con 한쪽에는 버튼이 절반만 있으므로 나머지는 설정에서 건너뛰세요.
+Pro Controller	Pro 컨트롤러
+Battery 	배터리 
+The other one connected shares these settings.	연결된 다른 컨트롤러와 이 설정을 공유합니다.
+The others connected share these settings.	연결된 다른 컨트롤러들과 이 설정을 공유합니다.
+Nintendo layout	Nintendo 배열
+PlayStation layout	PlayStation 배열
+Xbox layout	Xbox 배열
+Layout not known yet	배열이 아직 확인되지 않음
+, found by the set-up	, 초기 설정으로 확인됨
+, as labelled	, 버튼 표기대로
+, A is the button labelled A	, A는 A라고 표시된 버튼
+, A is the bottom button	, A는 아래쪽 버튼
+, A is the right button, as on a Switch	, A는 Switch처럼 오른쪽 버튼
+From the controller	컨트롤러에서
+From this device	이 기기에서
+It rumbles now.	지금 진동합니다.
+No rumble: the AYN Thor's mapping service passes this controller on without it.	진동 없음: AYN Thor 매핑 서비스가 이 컨트롤러의 진동을 전달하지 않습니다.
+This controller cannot rumble.	이 컨트롤러는 진동을 지원하지 않습니다.
+How strongly this controller rumbles in games. Pick one to feel it.	게임 내 컨트롤러 진동 세기입니다. 선택하면 진동을 확인할 수 있습니다.
+Confirm in most games	대부분의 게임에서 확인 버튼
+In games, A is	게임에서 A 버튼은
+The button labelled A	A라고 표시된 버튼
+The bottom one	아래쪽 버튼
+The right one, like a Switch	Switch처럼 오른쪽 버튼
+Press the button you want	원하는 버튼을 누르세요
+Opens the game menu	게임 메뉴 열기
+This game has a Button mapping of its own. Here you change the controller's buttons for every game; in this game they go over the game's.	이 게임에는 별도 버튼 배치가 있습니다. 여기서는 모든 게임의 컨트롤러 버튼을 바꾸며, 이 게임에서도 게임별 배치보다 우선 적용됩니다.
+Press the button you want for 	다음 기능에 사용할 버튼을 누르세요: 
+. The one it had moves to the button that is free. 	. 기존 기능은 빈 버튼으로 이동합니다. 
+To keep it, press the button it has now or touch the row again.	유지하려면 현재 버튼을 누르거나 해당 행을 다시 터치하세요.
+A to change it, then press the button you want. The button it replaces takes the old one.	A를 누른 다음 원하는 버튼을 누르세요. 교체된 버튼은 기존 기능을 받습니다.
+Nintendo: A on the right	Nintendo: A가 오른쪽
+Xbox: A at the bottom	Xbox: A가 아래쪽
+PlayStation: symbols	PlayStation: 기호
+Not known yet. Set up finds it.	아직 확인하지 않았습니다. 초기 설정에서 확인합니다.
+A to change it, then press the button you want.	A를 누른 다음 원하는 버튼을 누르세요.
+ is on no button	에 지정된 버튼 없음
+the top button	위쪽 버튼
+the right button	오른쪽 버튼
+the bottom button	아래쪽 버튼
+the left button	왼쪽 버튼
+Peanuts cannot use this button yet. Pick another.	아직 사용할 수 없는 버튼입니다. 다른 버튼을 선택하세요.
+Press anything.	아무 버튼이나 누르세요.
+Here every press only lights up. To leave, tap the arrow or hold 	여기서는 누른 버튼에 불만 들어옵니다. 종료하려면 화살표를 누르거나 다음 버튼을 함께 길게 누르세요: 
+ together.	.
+Every press only lights up. Hold 	누른 버튼에 불만 들어옵니다. 종료하려면 길게 누르세요: 
+ to leave.	.
+A button the drawing does not have	그림에 없는 버튼
+Left stick	왼쪽 스틱
+Right stick	오른쪽 스틱
+Rests in the centre.	중앙에 멈춰 있습니다.
+Dead zone	데드존
+The dot is your stick right now. Let go of it: the yellow circle should just hold the dot. A bigger circle stops drift, a smaller one reacts 	점은 현재 스틱 위치입니다. 스틱을 놓았을 때 노란 원이 점을 살짝 감싸도록 하세요. 원이 크면 쏠림을 방지하고 작으면 더 빨리 
+sooner. Range: a stick that never reaches its edge gets full tilt sooner with less.	반응합니다. 범위: 끝까지 닿지 않는 스틱도 적게 움직여 최대 입력에 도달하게 합니다.
+Rests a little off centre: caught by the dead zone.	중앙에서 조금 벗어나 있지만 데드존 안에 있습니다.
+Pushed.	입력 중입니다.
+Set up 	설정: 
+Skip	건너뛰기
+It has symbols, no letters	문자 없이 기호만 있음
+Steps	단계
+Press A	A를 누르세요
+The controller went away	컨트롤러 연결이 끊겼습니다
+Connect it again to go on where you were.	다시 연결하면 중단한 지점부터 계속합니다.
+The one that lights up. Any letter is fine.	불이 들어오는 버튼입니다. 표기된 문자는 관계없습니다.
+So Peanuts knows where your controller has its A.	컨트롤러의 A 버튼 위치를 확인합니다.
+All the way, then let go.	끝까지 움직였다가 놓으세요.
+Hold B for two seconds to stop.	중단하려면 B를 2초간 누르세요.
+All set. Try it.	설정 완료. 시험해 보세요.
+Everything you press lights up. Hold B to finish.	누른 버튼에 불이 들어옵니다. 끝내려면 B를 길게 누르세요.
+What Peanuts keeps for this controller	이 컨트롤러에 저장되는 설정
+ found, 	개 확인됨, 
+ skipped	개 건너뜀
+Both found	양쪽 확인됨
+Both skipped	양쪽 건너뜀
+Left found, right skipped	왼쪽 확인됨 · 오른쪽 건너뜀
+Right found, left skipped	오른쪽 확인됨 · 왼쪽 건너뜀
+Partly found	일부 확인됨
+Found	확인됨
+Skipped	건너뜀
+Rumble and motion	진동 및 모션
+Rumble yes	진동 지원
+Rumble no	진동 미지원
+motion yes	모션 지원
+motion no	모션 미지원
+The next 	다음에 연결하는 
+ you connect is known at once, on any player.	은(는) 어떤 플레이어에 연결해도 바로 인식됩니다.
+Press the bottom button	아래쪽 버튼을 누르세요
+Press the right button	오른쪽 버튼을 누르세요
+Press the left button	왼쪽 버튼을 누르세요
+Press the top button	위쪽 버튼을 누르세요
+Press the button with the letter A	A라고 표시된 버튼을 누르세요
+Press 	누르세요: 
+, the left shoulder button	 · 왼쪽 숄더 버튼
+, the right shoulder button	 · 오른쪽 숄더 버튼
+, the left trigger	 · 왼쪽 트리거
+, the right trigger	 · 오른쪽 트리거
+Push the left stick to the right	왼쪽 스틱을 오른쪽으로 움직이세요
+Push the left stick down	왼쪽 스틱을 아래로 움직이세요
+Push the right stick to the right	오른쪽 스틱을 오른쪽으로 움직이세요
+Push the right stick down	오른쪽 스틱을 아래로 움직이세요
+Press the left stick in	왼쪽 스틱을 누르세요
+Press the right stick in	오른쪽 스틱을 누르세요
+Press up on the D-pad	십자키 위쪽을 누르세요
+Press right on the D-pad	십자키 오른쪽을 누르세요
+Press the right menu button (+ or Start)	오른쪽 메뉴 버튼(+ 또는 Start)을 누르세요
+Press the left menu button (− or Select)	왼쪽 메뉴 버튼(− 또는 Select)을 누르세요
+Move the stick, not a button.	버튼 대신 스틱을 움직이세요.
+Press a button, not a stick.	스틱 대신 버튼을 누르세요.
+That is the right stick. Move the left one.	오른쪽 스틱입니다. 왼쪽 스틱을 움직이세요.
+That is the left stick. Move the right one.	왼쪽 스틱입니다. 오른쪽 스틱을 움직이세요.
+Push it to the right.	오른쪽으로 움직이세요.
+Push it down.	아래로 움직이세요.
+Press one of the four buttons on the right.	오른쪽의 네 버튼 중 하나를 누르세요.
+A is at the bottom or on the right. Press the one that says A.	A는 아래쪽 또는 오른쪽에 있습니다. A라고 표시된 버튼을 누르세요.
+Peanuts cannot use this button yet. Skip it.	아직 사용할 수 없는 버튼입니다. 건너뛰세요.
+That one is already set. Press another, or Skip.	이미 설정한 버튼입니다. 다른 버튼을 누르거나 건너뛰세요.
+Face buttons	전면 버튼
+Stick presses	스틱 누르기
+ wants 1 player	 · 플레이어 1명 필요
+ wants 	 · 필요한 플레이어: 
+ wants up to 	 · 최대 플레이어: 
+1 more player needed	플레이어 1명 더 필요
+ more players needed	명 더 필요
+Press L and R together on the controller you want to play with.	사용할 컨트롤러의 L과 R을 함께 누르세요.
+Each player presses L and R together.	각 플레이어가 L과 R을 함께 누르세요.
+Needed	필요
+Asked again: in Handheld this game may take only one player.	다시 요청됨: 휴대 모드에서는 이 게임이 플레이어 1명만 지원할 수 있습니다.
+Switch to Docked	독 모드로 전환
+Docked now.	독 모드로 전환했습니다.
+Play with touch	터치로 플레이
+open. Press L and R together on a controller to join	열림. 참가하려면 컨트롤러의 L과 R을 함께 누르세요
+, or play with touch	, 또는 터치로 플레이하세요
+Weak	약하게
+Strong	강하게
+Triangle	삼각형
+Circle	원
+Cross	십자
+Square	사각형
+Create	만들기
+Top button	위쪽 버튼
+Right button	오른쪽 버튼
+Bottom button	아래쪽 버튼
+Left button	왼쪽 버튼
+Spacing across	가로 간격
+Closer	좁게
+Wider	넓게
+Spacing up and down	세로 간격
+Offset across	가로 위치 이동
+Offset up and down	세로 위치 이동
+Its own settings and layout	전용 설정 및 배치
+Its own settings	전용 설정
+Its own layout	전용 배치
+As for all games	모든 게임 설정 사용
+: its own settings	: 전용 설정
+This game's own settings	이 게임 전용 설정
+Tap the preview to edit and try the controls full screen.	미리보기를 누르면 전체 화면에서 컨트롤러를 편집하고 시험할 수 있습니다.
+Edit layout	배치 편집
+For all games. A game's own layout is edited in the game.	모든 게임에 적용됩니다. 게임별 배치는 게임 안에서 편집하세요.
+This game's own layout. Its first change starts from the layout for all games.	이 게임 전용 배치입니다. 처음 변경할 때는 모든 게임의 배치에서 시작합니다.
+Games with their own layout	전용 배치가 있는 게임
+Buttons shown	표시할 버튼
+Hide after no touch	터치하지 않으면 숨기기
+The small button at the top centre that hides the controls	컨트롤러를 숨기는 위쪽 가운데의 작은 버튼
+Opacity	불투명도
+Fit to screen	화면에 맞추기
+Shrinks the controls on a short screen	높이가 작은 화면에서는 컨트롤러를 줄입니다
+Spacing and offset	간격 및 위치
+Landscape and portrait	가로 및 세로 방향
+Colors	색상
+Touch beside the buttons	버튼 바깥 영역 터치
+Goes to the game's touch screen	게임의 터치스크린으로 전달합니다
+Swipe sensitivity	스와이프 감도
+Use the settings for all games	모든 게임의 설정 사용
+Removes what is set here for this game; its own layout stays	이 게임의 개별 설정을 지웁니다. 전용 배치는 유지됩니다
+Use the settings for all games?	모든 게임의 설정을 사용하시겠습니까?
+Everything set on this page for this game goes, and it uses the settings for all games again. Its own layout stays (Edit layout, Reset).	이 화면의 게임별 설정을 지우고 모든 게임의 설정을 사용합니다. 전용 배치는 유지됩니다(배치 편집 → 초기화).
+Use them	사용
+Editor	편집기
+Snap to grid	격자에 맞추기
+A moved control lands on the grid	이동한 컨트롤러를 격자에 맞춥니다
+Grid size	격자 크기
+Size, Opacity, Fit, Vibrate and Spacing back to the defaults; the layout stays	크기, 불투명도, 화면 맞춤, 진동 및 간격을 기본값으로 되돌립니다. 배치는 유지됩니다
+Reset the controls?	컨트롤러 설정을 초기화하시겠습니까?
+Size, Opacity, Fit to screen, Vibrate on press and Spacing and offset go back to their defaults, for every game. The layout, Show and the grid stay.	모든 게임의 크기, 불투명도, 화면 맞춤, 누를 때 진동, 간격 및 위치를 기본값으로 되돌립니다. 배치, 표시 조건 및 격자는 유지됩니다.
+Floating: it comes to your thumb near it	유동: 근처를 터치하면 손가락 위치로 이동
+Hidden: anywhere on its half, drawn under your thumb	숨김: 해당 화면 절반을 터치하면 손가락 아래에 표시
+Swipe: turns the camera as you swipe its half	스와이프: 해당 화면 절반을 쓸어 카메라 회전
+Fixed: where it is drawn	고정: 표시된 위치에 고정
+None yet. In a game, Edit layout changes that game's own layout first.	아직 없습니다. 게임에서 배치 편집을 사용하면 전용 배치가 만들어집니다.
+Reset 	초기화: 
+'s layout?	의 배치를 초기화하시겠습니까?
+It uses the layout for all games again.	모든 게임의 배치를 다시 사용합니다.
+Start a game first	먼저 게임을 실행하세요
+The controls you moved in an earlier version move over to the new layout the first time a game runs, because the picture's place is known only there. Edit the layout after that.	이전 버전에서 이동한 컨트롤러는 게임을 처음 실행할 때 새 배치로 옮겨집니다. 게임 안에서 화면 위치를 확인해야 하기 때문입니다. 이후 배치를 편집하세요.
+After 	대기 시간: 
+ s. Tap the screen to bring it back	초. 화면을 터치하면 다시 나타납니다
+Auto: hides when you use a controller, back when it disconnects	자동: 컨트롤러 사용 시 숨기고 연결 해제 시 다시 표시
+On: also while you use a controller	켜기: 컨트롤러 사용 중에도 표시
+Off: never shown	끄기: 표시하지 않음
+Preview of the on-screen controller	화면 터치 컨트롤러 미리보기
+Portrait	세로 방향
+For every game. Pressed buttons are always white.	모든 게임에 적용됩니다. 누른 버튼은 항상 흰색입니다.
+Presets	프리셋
+In use	사용 중
+Your designs	내 디자인
+Use	사용
+The design goes. The colors in use stay.	디자인을 지웁니다. 사용 중인 색상은 유지됩니다.
+Save these colors	현재 색상 저장
+As a design of your own	내 디자인으로 저장
+Custom design	사용자 지정 디자인
+Base color	기본 색상
+Each preset's own	프리셋별 색상
+The layout for all games with these colors, as a .pnc file	모든 게임의 배치와 현재 색상을 .pnc 파일로 저장
+A .pnc file, or a RetroArch overlay (.cfg) taken over as this screen's layout	.pnc 파일 또는 이 화면의 배치로 가져올 RetroArch 오버레이(.cfg)
+Not a color	잘못된 색상
+Nothing was changed. Write a color as # and six digits or letters A to F, for example #F08C14.	변경하지 않았습니다. # 뒤에 숫자 및 A~F로 된 여섯 자리를 입력하세요. 예: #F08C14.
+Use base color	기본 색상 사용
+Layout and colors exported	배치와 색상을 내보냈습니다
+The file was not written	파일을 저장하지 못했습니다
+Your layout and colors are as they were. Pick another place and try again.	배치와 색상은 유지됩니다. 다른 위치를 선택해 다시 시도하세요.
+The file was not imported	파일을 가져오지 못했습니다
+It could not be read. Nothing was changed.	읽을 수 없습니다. 변경하지 않았습니다.
+Replace your layout and colors?	배치와 색상을 교체하시겠습니까?
+The layout for all games and the colors become the file's. Games with their own layout keep it.	모든 게임의 배치와 색상을 파일 내용으로 교체합니다. 전용 배치가 있는 게임은 유지됩니다.
+Layout and colors imported	배치와 색상을 가져왔습니다
+The preview is not ready yet. Try again.	미리보기가 아직 준비되지 않았습니다. 다시 시도하세요.
+ Left out, as the Switch has no button for them: 	 Switch에 없는 버튼은 제외됨: 
+Use the RetroArch layout?	RetroArch 배치를 사용하시겠습니까?
+The layout for all games on this screen becomes the overlay's 	이 화면의 모든 게임 배치를 오버레이로 교체합니다. 컨트롤러 수: 
+ controls; the ones it does not have are hidden. 	개. 오버레이에 없는 컨트롤러는 숨깁니다. 
+The colors, other screens and games with their own layout stay.	색상, 다른 화면 및 게임별 전용 배치는 유지됩니다.
+Use it	사용
+RetroArch layout taken over	RetroArch 배치를 적용했습니다
+Floating	유동
+Hidden	숨김
+Swipe	스와이프
+Capture	캡처
+Show all	모두 표시
+Add a button	버튼 추가
+A screen takes at most 	화면당 최대 개수: 
+ buttons, sticks and D-pads	개(버튼, 스틱 및 십자키)
+Reset the layout?	배치를 초기화하시겠습니까?
+Every control on this screen goes back to its default place and size. The picture goes back to its default place.	이 화면의 모든 컨트롤러를 기본 위치와 크기로 되돌립니다. 게임 화면도 기본 위치로 되돌립니다.
+All games	모든 게임
+Try	시험
+Picture: drag it into the black bars	게임 화면: 검은 여백으로 끌어 이동
+Press the controls to try them. Tap Try again to move them.	컨트롤러를 눌러 시험하세요. 다시 이동하려면 시험을 한 번 더 누르세요.
+Drag a control to move it. Tap it for its size. Two fingers resize it.	컨트롤러를 끌어 이동하세요. 누르면 크기를 설정하고 두 손가락으로 크기를 바꿀 수 있습니다.
+Presses	입력 버튼
+For this game. Settings › Controls › On-screen controller sets them for every game.	이 게임에 적용됩니다. 모든 게임의 설정은 설정 → 조작 → 화면 터치 컨트롤러에서 변경하세요.
+Display: 	디스플레이: 
+, unknown until the first run	, 첫 실행 후 확인 가능

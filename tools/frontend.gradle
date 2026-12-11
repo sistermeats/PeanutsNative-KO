@@ -1,0 +1,46 @@
+// Rebuild only the launcher. Native code and build-kit payload come from the
+// pinned official APK and are checked byte for byte after packaging.
+plugins { id 'com.android.application' version '8.13.2' }
+
+android {
+    namespace 'dev.nxnative.android'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'dev.nxnative.android.peanutsko'
+        minSdk 31
+        targetSdk 35
+        versionCode 20001
+        versionName '0.2.0'
+        resValue 'string', 'app_name', 'Peanuts Native 한글'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    buildFeatures { buildConfig false }
+    sourceSets {
+        main {
+            java.srcDirs += ['src/ondevice/java','../../dm/third_party/mistel/java']
+            res.srcDirs += 'src/variant-test/res'
+        }
+        release {
+            manifest.srcFile 'src/ondevice/AndroidManifest.xml'
+            res.srcDirs += 'src/peanuts/res'
+        }
+    }
+    buildTypes { release { minifyEnabled false; debuggable false; signingConfig null } }
+    packaging { jniLibs { useLegacyPackaging false; keepDebugSymbols += ['**/*.so'] } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    testOptions {
+        unitTests.includeAndroidResources = true
+        unitTests.all {
+            // Robolectric downloads its Android fixture in the test JVM.
+            ['http.proxyHost','http.proxyPort','https.proxyHost','https.proxyPort'].each { key ->
+                if (System.getProperty(key)) systemProperty key, System.getProperty(key)
+            }
+        }
+    }
+    lint { abortOnError true; checkReleaseBuilds true }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}
