@@ -32,6 +32,7 @@ android {
     testOptions {
         unitTests.includeAndroidResources = true
         unitTests.all {
+            systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2/'
             // Robolectric downloads its Android fixture in the test JVM.
             ['http.proxyHost','http.proxyPort','https.proxyHost','https.proxyPort'].each { key ->
                 if (System.getProperty(key)) systemProperty key, System.getProperty(key)

@@ -49,6 +49,10 @@ public class KoreanUpdaterTest {
         UpdateCheck.Asset insecure=new UpdateCheck.Asset("PeanutsNative_0.2.0_KO_v2.apk","http://github.com/example.apk",10,digest);
         assertNull(UpdateCheck.apk(release("v0.2.0.2",insecure)));
     }
+    @Test public void unsignedCandidateIsNeverOfferedAsAnUpdate() {
+        assertNull(UpdateCheck.apk(release("v0.2.0.2",asset("PeanutsNative_0.2.0_KO_v2_unsigned.apk",digest))));
+        assertNull(UpdateCheck.apk(release("v0.2.0.2",asset("PeanutsNative_0.2.0_KO_v2_preview.apk",digest))));
+    }
     private void rejected(ApkCheck.Facts candidate,Problem.Why reason) throws Exception {
         try {
             ApkCheck.check(candidate,new ApkCheck.Facts("dev.nxnative.android.peanutsko",11101,Collections.singleton("ko-cert")));

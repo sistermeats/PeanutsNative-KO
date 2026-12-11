@@ -16,6 +16,8 @@ bash tools/build.sh
 
 공식 APK와 JADX 다운로드는 고정 SHA-256으로 검사합니다. 공식 소스 커밋도 검사합니다. 배포판의 BuildConfig를 추출해 게임 지원 목록, 키트 검증 공개키, 호스트·셰이더 호환성 값과 공식 버전 이름을 보존합니다. 패키지 ID, Android 버전 코드와 한글판 수정 번호만 바꿉니다.
 
+GitHub 빌드에서 Maven Central의 요청 제한에 걸리지 않도록 Google이 운영하는 Central 미러를 우선 사용합니다. 의존성 버전과 공식 APK 페이로드는 동일하게 유지합니다.
+
 `dist/`에 미서명 APK, 대응 소스 ZIP, 검증 결과와 해시 목록이 생성됩니다. ZIP에는 전체 공식 소스와 수정된 Android 소스가 포함됩니다. 원본 Gradle 설정은 `android/app/build.upstream.gradle`에 보관합니다. APK에 포함된 공식 네이티브 라이브러리와 키트 자료는 `tools/verify.py`에서 파일 목록과 내용이 모두 같은지 검사합니다. 게임 데이터, 키, 펌웨어와 서명 비밀키는 포함하지 않습니다.
 
 이미 준비된 대응 소스 ZIP에서 다시 빌드할 때는 `android/app/`에서 `./gradlew assembleRelease testReleaseUnitTest`를 실행합니다. APK에 쓰인 네이티브 페이로드와 추출된 BuildConfig가 이미 들어 있습니다. `local.properties`에 자신의 SDK 경로를 지정할 수 있습니다.

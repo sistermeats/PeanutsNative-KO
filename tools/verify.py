@@ -28,7 +28,7 @@ for f in reports:
     r=ET.parse(f).getroot()
     tests+=int(r.get('tests',0));failures+=int(r.get('failures',0));errors+=int(r.get('errors',0));skipped+=int(r.get('skipped',0))
 assert not failures and not errors and not skipped, (failures,errors,skipped)
-assert tests>=18,tests
+assert tests>=19,tests
 config=(a.source/'android/app/src/main/java/dev/nxnative/android/BuildConfig.java').read_text()
 assert 'VERSION_NAME = "0.2.0"' in config
 assert 'VERSION_CODE = 20001' in config

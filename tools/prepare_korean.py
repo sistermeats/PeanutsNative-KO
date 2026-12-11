@@ -119,7 +119,7 @@ def prepare(upstream, official, config, dest):
     text = replace_once(f.read_text(),'    static final String REPO = "igawa6/peanuts-native";','    static final String REPO = "igawa6/peanuts-native";\n    static final String KOREAN_REPO = "sistermeats/PeanutsNative-KO";')
     text = replace_once(text,'            if (BAD_DIGEST.equals(sha256(a.digest))) continue;','''            if (BAD_DIGEST.equals(sha256(a.digest))) continue;
             if (r.source != null && r.source.api.startsWith("https://api.github.com/repos/" + KOREAN_REPO + "/releases?")) {
-                if (!a.name.matches("PeanutsNative_[0-9.]+_KO_v[0-9]+(?:_[A-Za-z0-9]+)?\\\\.apk") || sha256(a.digest) == null) continue;
+                if (!a.name.matches("PeanutsNative_[0-9.]+_KO_v[0-9]+\\\\.apk") || sha256(a.digest) == null) continue;
             }''')
     f.write_text(text)
     # The official BuildConfig contains the exact registry and compatibility values.
@@ -144,6 +144,8 @@ def prepare(upstream, official, config, dest):
     shutil.copy2(ROOT/'localization/korean-ui.json',assets/'korean-ui.json')
     shutil.copy2(app/'build.gradle',app/'build.upstream.gradle')
     shutil.copy2(ROOT/'tools/frontend.gradle',app/'build.gradle')
+    settings = app/'settings.gradle'
+    settings.write_text(settings.read_text().replace('google(); mavenCentral()', "google(); maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }; mavenCentral()"))
     (app/'gradle.properties').write_text('org.gradle.jvmargs=-Xmx3g\nandroid.useAndroidX=true\norg.gradle.workers.max=4\n')
     tests = app/'src/test/java/dev/nxnative/android'
     tests.mkdir(parents=True,exist_ok=True)
