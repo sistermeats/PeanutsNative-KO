@@ -9,5 +9,5 @@ with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as arch
         rel = path.relative_to(source)
         if not path.is_file() or any(part in excluded for part in rel.parts): continue
         if rel.parts[:3] == ('android','app','build'): continue
-        if path.name == 'local.properties' or path.suffix in {'.jks','.keystore'}: continue
+        if 'password' in path.name.lower() or path.name == 'local.properties' or path.suffix in {'.jks','.keystore','.p12','.apk','.idsig'}: continue
         archive.write(path, str(Path(source.name)/rel))

@@ -54,7 +54,7 @@ public class KoreanTest {
  }
  @Test public void appLabelIsValidKorean(){
   Application app=RuntimeEnvironment.getApplication();
-  assertEquals("Peanuts Native 한글",app.getApplicationInfo().loadLabel(app.getPackageManager()).toString());
+  assertEquals("Peanuts Native 한글 2",app.getApplicationInfo().loadLabel(app.getPackageManager()).toString());
  }
  @Test public void translatedRowsKeepTheirOriginalRouting() throws Exception {
   Application app=RuntimeEnvironment.getApplication();

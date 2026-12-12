@@ -102,11 +102,11 @@ def prepare(upstream, official, config, dest):
         text = text.replace('package dev.peanuts.ui;','package dev.peanuts.ui;\nimport dev.nxnative.android.Korean;',1)
     f.write_text(text)
     f = src/'dev/nxnative/android/Updater.java'
-    text = replace_once(f.read_text(),'    static List<UpdateCheck.Source> sources(Context c) {','    static List<UpdateCheck.Source> sources(Context c) {\n        if (BuildConfig.APPLICATION_ID.equals("dev.nxnative.android.peanutsko")) return java.util.Collections.singletonList(UpdateCheck.github(UpdateCheck.KOREAN_REPO));')
-    text = replace_once(text,'static String version(Context c) { return override(c).getOrDefault("version", BuildConfig.VERSION_NAME); }','static String version(Context c) { return BuildConfig.APPLICATION_ID.equals("dev.nxnative.android.peanutsko") ? BuildConfig.KO_UPDATE_VERSION : override(c).getOrDefault("version", BuildConfig.VERSION_NAME); }')
+    text = replace_once(f.read_text(),'    static List<UpdateCheck.Source> sources(Context c) {','    static List<UpdateCheck.Source> sources(Context c) {\n        if (BuildConfig.APPLICATION_ID.equals("dev.nxnative.android.peanutsko2")) return java.util.Collections.singletonList(UpdateCheck.github(UpdateCheck.KOREAN_REPO));')
+    text = replace_once(text,'static String version(Context c) { return override(c).getOrDefault("version", BuildConfig.VERSION_NAME); }','static String version(Context c) { return BuildConfig.APPLICATION_ID.equals("dev.nxnative.android.peanutsko2") ? BuildConfig.KO_UPDATE_VERSION : override(c).getOrDefault("version", BuildConfig.VERSION_NAME); }')
     text = text.replace('UpdateCheck.appVersion(dev.nxnative.android.BuildConfig.VERSION_NAME)','UpdateCheck.appVersion(version(app))')
     text = replace_once(text,'    private static void install(Activity a, File apk) {','''    private static void install(Activity a, File apk) {
-        if (BuildConfig.APPLICATION_ID.equals("dev.nxnative.android.peanutsko")) {
+        if (BuildConfig.APPLICATION_ID.equals("dev.nxnative.android.peanutsko2")) {
             try { dev.peanuts.update.KoreanInstallGuard.check(a, apk); }
             catch (dev.peanuts.update.Problem error) {
                 pending = null;
@@ -119,15 +119,18 @@ def prepare(upstream, official, config, dest):
     text = replace_once(f.read_text(),'    static final String REPO = "igawa6/peanuts-native";','    static final String REPO = "igawa6/peanuts-native";\n    static final String KOREAN_REPO = "sistermeats/PeanutsNative-KO";')
     text = replace_once(text,'            if (BAD_DIGEST.equals(sha256(a.digest))) continue;','''            if (BAD_DIGEST.equals(sha256(a.digest))) continue;
             if (r.source != null && r.source.api.startsWith("https://api.github.com/repos/" + KOREAN_REPO + "/releases?")) {
-                if (!a.name.matches("PeanutsNative_[0-9.]+_KO_v[0-9]+\\\\.apk") || sha256(a.digest) == null) continue;
+                if (!a.name.matches("PeanutsNative_[0-9.]+_KO2_v[0-9]+\\\\.apk") || sha256(a.digest) == null) continue;
             }''')
     f.write_text(text)
     # The official BuildConfig contains the exact registry and compatibility values.
     text = config.read_text().replace('/* JADX INFO: loaded from: classes.dex */\n','')
-    text = replace_once(text,'APPLICATION_ID = "dev.nxnative.android.peanuts"','APPLICATION_ID = "dev.nxnative.android.peanutsko"')
-    text = replace_once(text,'VERSION_CODE = 200000','VERSION_CODE = 20001')
-    text = replace_once(text,'public final class BuildConfig {','public final class BuildConfig {\n    public static final String KO_UPDATE_VERSION = "0.2.0.1";')
+    text = replace_once(text,'APPLICATION_ID = "dev.nxnative.android.peanuts"','APPLICATION_ID = "dev.nxnative.android.peanutsko2"')
+    text = replace_once(text,'VERSION_CODE = 200000','VERSION_CODE = 20002')
+    text = replace_once(text,'public final class BuildConfig {','public final class BuildConfig {\n    public static final String KO_UPDATE_VERSION = "0.2.0.2";')
     (src/'dev/nxnative/android/BuildConfig.java').write_text(text)
+    for relative in ['src/main/AndroidManifest.xml', 'src/ondevice/AndroidManifest.xml']:
+        f = app/relative
+        f.write_text(f.read_text().replace('android:taskAffinity="dev.peanuts.companion"', 'android:taskAffinity="${applicationId}.companion"'))
     # Copy each official asset and native library without modification.
     assets = app/'src/main/assets'
     native = app/'src/main/jniLibs'
