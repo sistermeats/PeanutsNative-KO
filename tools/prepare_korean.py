@@ -66,6 +66,29 @@ def display_calls(path):
     return len(edits)
 
 
+def transfer_hooks(app):
+    src=app/'src/main/java'
+    p=src/'dev/nxnative/android/MainActivity.java';s=p.read_text(encoding='utf-8')
+    s=replace_once(s,'        dev.peanuts.ui.SettingsPage.lay(this, content);','        KoreanTransferActivity.add(this, content);\n        dev.peanuts.ui.SettingsPage.lay(this, content);')
+    s=replace_once(s,'    void launch(Game card) {','    void launch(Game card) {\n        if (KoreanTransferGate.busy(this)) { error("세이브·빌드 복사가 끝난 뒤 게임을 실행하세요"); return; }')
+    p.write_text(s,encoding='utf-8',newline='\n')
+    p=src/'dev/peanuts/ui/SettingsSections.java';s=p.read_text(encoding='utf-8')
+    s=replace_once(s,'new Group("Builds", r("Only while charging", "battery"), r("Overnight", "sleep"))','new Group("Builds", r("Only while charging", "battery"), r("Overnight", "sleep"), r("Transfer saves and builds", "storage"))')
+    p.write_text(s,encoding='utf-8',newline='\n')
+    p=app/'src/main/AndroidManifest.xml';s=p.read_text(encoding='utf-8')
+    s=replace_once(s,'        <activity android:name="dev.peanuts.ui.UpdatePage"','        <activity android:name="dev.nxnative.android.KoreanTransferActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:theme="@style/Theme.Banana" />\n        <activity android:name="dev.peanuts.ui.UpdatePage"')
+    p.write_text(s,encoding='utf-8',newline='\n')
+    for p in [src/'dev/peanuts/build/BuildService.java',src/'dev/peanuts/build/ModBuildService.java',app/'src/ondevice/java/dev/nxnative/android/PackService.java']:
+        s=p.read_text(encoding='utf-8')
+        s=replace_once(s,'    @Override public int onStartCommand(Intent intent, int flags, int startId) {','    @Override public int onStartCommand(Intent intent, int flags, int startId) {\n        if (dev.nxnative.android.KoreanTransferGate.busy(this)) { stopSelf(); return START_NOT_STICKY; }')
+        p.write_text(s,encoding='utf-8',newline='\n')
+
+    p=src/'dev/peanuts/ui/UpdatePage.java'
+    s=p.read_text(encoding='utf-8')
+    s=replace_once(s,'    private static String have() { return "You have " + BuildConfig.VERSION_NAME + (Updates.runningBeta() ? ", a beta." : "."); }','    private static String have() { return "설치된 한글판: " + BuildConfig.KO_UPDATE_VERSION + (Updates.runningBeta() ? " (베타)" : ""); }')
+    p.write_text(s,encoding='utf-8',newline='\n')
+
+
 def prepare(upstream, official, config, dest):
     if dest.exists():
         raise ValueError('Destination must be a new directory')
@@ -125,8 +148,8 @@ def prepare(upstream, official, config, dest):
     # The official BuildConfig contains the exact registry and compatibility values.
     text = config.read_text().replace('/* JADX INFO: loaded from: classes.dex */\n','')
     text = replace_once(text,'APPLICATION_ID = "dev.nxnative.android.peanuts"','APPLICATION_ID = "dev.nxnative.android.peanutsko2"')
-    text = replace_once(text,'VERSION_CODE = 200000','VERSION_CODE = 20002')
-    text = replace_once(text,'public final class BuildConfig {','public final class BuildConfig {\n    public static final String KO_UPDATE_VERSION = "0.2.0.2";')
+    text = replace_once(text,'VERSION_CODE = 200000','VERSION_CODE = 20003')
+    text = replace_once(text,'public final class BuildConfig {','public final class BuildConfig {\n    public static final String KO_UPDATE_VERSION = "0.2.0.3";')
     (src/'dev/nxnative/android/BuildConfig.java').write_text(text)
     for relative in ['src/main/AndroidManifest.xml', 'src/ondevice/AndroidManifest.xml']:
         f = app/relative
@@ -154,6 +177,10 @@ def prepare(upstream, official, config, dest):
     tests.mkdir(parents=True,exist_ok=True)
     for f in (ROOT/'localization').glob('*Test.java'):
         shutil.copy2(f,tests/f.name)
+    for path in (ROOT/'localization').glob('KoreanTransfer*.java'):
+        if not path.name.endswith('Test.java'):
+            shutil.copy2(path,src/'dev/nxnative/android'/path.name)
+    transfer_hooks(app)
     shutil.copy2(ROOT/'KOREAN-BUILD.md',dest/'KOREAN-BUILD.md')
     (app/'gradlew').chmod(0o755)
     return {'display_hooks':modified,'source':str(dest),'translation_entries':len(json.loads((assets/'korean-ui.json').read_text()))}

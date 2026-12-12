@@ -35,10 +35,10 @@ jobs:
         with:
           name: Korean-0.2-tests
           path: |
-            work/PeanutsNative-KO-0.2.0.2/android/app/build/reports/tests/
+            work/PeanutsNative-KO-0.2.0.3/android/app/build/reports/tests/
             work/ui-check/
       - name: Keep candidate and corresponding source
         uses: actions/upload-artifact@v4
         with:
-          name: PeanutsNative-KO-0.2.0.2-unsigned
+          name: PeanutsNative-KO-0.2.0.3-unsigned
           path: dist/
