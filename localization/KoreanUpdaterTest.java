@@ -31,7 +31,7 @@ public class KoreanUpdaterTest {
     }
     @Test public void updateRevisionDoesNotChangeBuildKitVersion() {
         assertEquals("0.2.0",BuildConfig.VERSION_NAME);
-        assertEquals("0.2.0.3",Updater.version(RuntimeEnvironment.getApplication()));
+        assertEquals("0.2.0.4",Updater.version(RuntimeEnvironment.getApplication()));
     }
     @Test public void updatePageShowsTheKoreanRevisionClearly() throws Exception {
         Korean.install(RuntimeEnvironment.getApplication());

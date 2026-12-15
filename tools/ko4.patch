@@ -1,0 +1,118 @@
+--- a/android/host/CMakeLists.txt
++++ b/android/host/CMakeLists.txt
+@@ -7,7 +7,9 @@
+ # The Apple-only sources are left out. NVN replays on Vulkan (dm/gfx/vk_android); audio output, AAC, H.264 and input are Android implementations (dm/host/android,
+ # dm/host/plat/movie_avc_android.c). The rest of their entry points are the Vulkan replay's (dm/gfx/vk_android; what it does not do yet logs [RED] lines).
+ cmake_minimum_required(VERSION 3.22)
+-project(nxhost C ASM)
++project(nxhost C CXX ASM)
++get_filename_component(KO_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
++add_compile_options("-ffile-prefix-map=${KO_ROOT}/=" "-fmacro-prefix-map=${KO_ROOT}/=" "-fmacro-prefix-map=${CMAKE_BINARY_DIR}/=build/")
+
+ if(NOT ANDROID OR NOT CMAKE_ANDROID_ARCH_ABI STREQUAL "arm64-v8a")
+   message(FATAL_ERROR "libnxhost is built for Android arm64-v8a only: use the NDK toolchain file with -DANDROID_ABI=arm64-v8a")
+@@ -253,3 +255,5 @@
+   add_executable(nxreplay EXCLUDE_FROM_ALL nxreplay.c)
+   target_link_libraries(nxreplay PRIVATE nxhost)
+ endif()
++
++target_link_libraries(nxhost PRIVATE c++_static c++abi)
+--- a/dm/gfx/nvn/hle_nvn.c
++++ b/dm/gfx/nvn/hle_nvn.c
+@@ -1182,6 +1182,12 @@
+     } else plat_sha256_update(&hc, sd->control, nctl);
+     if (code) plat_sha256_update(&hc, (const void *)(uintptr_t)sd->data, ncode);
+     plat_sha256_final(md, &hc); memcpy(out, md, 8);
++#ifdef __ANDROID__
++    // Copy at hash time, while both buffers used above are still valid. No lifetime extension of guest pointers.
++    extern void nvn_capture_missing(const uint8_t *, const void *, uint32_t, const void *, uint32_t);
++    if (code && nctl >= 0x760)
++        nvn_capture_missing(out, sd->control, nctl, (const void *)(uintptr_t)sd->data, ncode);
++#endif
+     return 1;
+ }
+ // PEANUTS: the Android replay notes what a shader's control section says it captures by transform feedback (vka_tf.c), where the shader's key is made: the section
+@@ -1414,14 +1420,20 @@
+     (void)o; if (empty_pool) return HOSTSEG_SZ;   // PEANUTS: #807, the small grants outside a recording take a room (cmdarena_grant)
+     return want + 16 > HOSTSEG_SZ ? (want + 16 + 0xfff) & ~(size_t)0xfff : HOSTSEG_SZ;   // 16: room for the next JUMP (want holds OP_RESERVE already, this is slack for the alignment)
+ }
+-// Take a segment of n bytes: origin = the current recording's guest bytes [BEGIN, end of JUMP); if the write pointer is already in a host segment (overflowing again), keep that segment's origin
++// Take a segment of n bytes: origin = the current recording's guest bytes in the last grant through the JUMP; if the write pointer is already in a host segment (overflowing again), keep that segment's origin
+ static uint8_t *hostseg_take(const cmd_t *o, size_t n) {
+     static unsigned total; uint64_t f = dm_nvn_frame_count(); uint8_t *m = NULL;
+     uintptr_t lo = 0, hi = 0, cur = o ? (uintptr_t)o->cur : 0;
+     pthread_mutex_lock(&g_hostseg_mu);
+     int in_seg = 0;   // by the segment's end too: a small segment can end where another one starts
+     for (int i = 0; i < g_nhostseg && cur; i++) if (cur >= (uintptr_t)g_hostseg[i].mem && o->end == g_hostseg[i].mem + g_hostseg[i].n) { lo = g_hostseg[i].org_lo; hi = g_hostseg[i].org_hi; in_seg = 1; break; }
+-    if (!in_seg && o && o->recording && o->cur) { lo = o->recording == 1 && o->begin && (uintptr_t)o->begin <= cur ? (uintptr_t)o->begin : cur; hi = cur + 16; }
++    if (!in_seg && o && o->recording && o->cur) {
++        lo = o->recording == 1 && o->begin && (uintptr_t)o->begin <= cur ? (uintptr_t)o->begin : cur;
++        // AddCommandMemory can switch to a disjoint guest block mid-list. begin still names the first block, but used
++        // was reset at the last guest grant. A grant in the gap must not release the segment holding this list's tail.
++        if (cur - lo > o->used) lo = cur - o->used;
++        hi = cur + 16;
++    }
+     for (int i = 0; i < g_nhostseg && !m; i++)
+         if (!g_hostseg[i].busy && g_hostseg[i].n == n) { g_hostseg[i] = (hostseg_t){ g_hostseg[i].mem, n, f, 1, lo, hi }; m = g_hostseg[i].mem; }
+     // PEANUTS: a segment lent to an empty-pool grant (origin 0, no guest range) whose command buffer the game finalized long ago is reusable. BORDERLANDS 3 creates one
+--- a/dm/gfx/vk_android/vka_shader.c
++++ b/dm/gfx/vk_android/vka_shader.c
+@@ -139,6 +139,35 @@
+ }
+ // PEANUTS end
+
++
++#include <stdatomic.h>
++static _Atomic(const char *) recovery_base;
++static pthread_mutex_t recovery_lock = PTHREAD_MUTEX_INITIALIZER;
++static int recovery_put(const char *path, const void *p, size_t len) {
++    char tmp[1024]; snprintf(tmp,sizeof tmp,"%s.new",path);
++    FILE *fp=fopen(tmp,"wb"); if(!fp) return 0;
++    int ok=fwrite(p,1,len,fp)==len;
++    if(!fclose(fp) && ok && !rename(tmp,path)) return 1;
++    unlink(tmp); return 0;
++}
++void nvn_capture_missing(const uint8_t *md, const void *ctl, uint32_t nctl, const void *code, uint32_t ncode) {
++    const char *dir=atomic_load_explicit(&recovery_base,memory_order_acquire);
++    if(!dir || !ncode || ncode > (2u<<20)) return;
++    uint64_t key=vka_shlib_key(md);
++    const vka_shlib *lib;
++    if(lib_find(key,&lib)) return;
++    static unsigned saved; static size_t bytes;
++    char cp[960],bp[960];
++    snprintf(cp,sizeof cp,"%s/raw/%016llx.ctl",dir,(unsigned long long)key);
++    snprintf(bp,sizeof bp,"%s/raw/%016llx.code",dir,(unsigned long long)key);
++    pthread_mutex_lock(&recovery_lock);
++    if(access(cp,F_OK) && saved<4096 && bytes+nctl+ncode<=(96u<<20) &&
++       recovery_put(bp,code,ncode) && recovery_put(cp,ctl,nctl)) {
++        ++saved; bytes+=nctl+ncode;
++        if(saved<=4 || !(saved%64)) VLOG("Shader recovery saved %u missing shaders (%zu bytes), latest %016llx",saved,bytes,(unsigned long long)key);
++    }
++    pthread_mutex_unlock(&recovery_lock);
++}
+ static int lib_load(void) {
+     if (g_lib_state) return g_lib_state > 0;
+     g_lib_state = -1;
+@@ -194,6 +223,9 @@
+          g_lib.size / 1e6, DMSH_CHAIN, DMSH_VK_CHAIN, inputs, sg, sa ? sa : 1);
+     g_lib_state = 1;
+     mod_libs_load();   // PEANUTS: the mods' own shaders (above)
++    const char *aux = getenv("PN_SHADER_RECOVERY_DIR");
++    if (aux && !strcmp(DM_GAME_ID,"01009970122E4000"))
++        atomic_store_explicit(&recovery_base, strdup(aux), memory_order_release);
+     const char *ck = getenv("DM_VK_SHLIB_CHECK");
+     if (ck && atoi(ck)) vka_shlib_check_all(&g_lib);
+     return 1;
+--- a/android/app/src/main/java/dev/nxnative/android/GameActivity.java
++++ b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+@@ -1149,7 +1149,9 @@
+             int prevProgram = getIntent().getIntExtra("oe_prev_program", -1);   // PEANUTS: oe::GetPreviousProgramIndex (hle_oe.c DM_PREV_PROGRAM)
+             if (prevProgram >= 0 && prevProgram < 16) env.add("DM_PREV_PROGRAM=" + prevProgram);
+             pruneLaunchParams(getCacheDir(), oeParam);
+-            dev.peanuts.build.ShaderCapture.environment(this, env);   // PEANUTS: isolated silent capture, after user overrides
++            dev.peanuts.build.ShaderCapture.environment(this, env);
++            if ("01009970122E4000".equalsIgnoreCase(id) && !dev.peanuts.build.ShaderCapture.active(this))
++                dev.peanuts.bl3.Repair.enable(this, env);   // PEANUTS: isolated silent capture, after user overrides
+             for (String k : Readiness.unknownSwitches(user, KNOWN_SWITCHES)) unknownNotes.add(Readiness.unknownLine(k, switchFrom(k, files, id), KNOWN_SWITCHES));
+             boolean stretch = false;
+             String testCrash = null;

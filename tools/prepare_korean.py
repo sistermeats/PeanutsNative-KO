@@ -148,8 +148,8 @@ def prepare(upstream, official, config, dest):
     # The official BuildConfig contains the exact registry and compatibility values.
     text = config.read_text().replace('/* JADX INFO: loaded from: classes.dex */\n','')
     text = replace_once(text,'APPLICATION_ID = "dev.nxnative.android.peanuts"','APPLICATION_ID = "dev.nxnative.android.peanutsko2"')
-    text = replace_once(text,'VERSION_CODE = 200000','VERSION_CODE = 20003')
-    text = replace_once(text,'public final class BuildConfig {','public final class BuildConfig {\n    public static final String KO_UPDATE_VERSION = "0.2.0.3";')
+    text = replace_once(text,'VERSION_CODE = 200000','VERSION_CODE = 20004')
+    text = replace_once(text,'public final class BuildConfig {','public final class BuildConfig {\n    public static final String KO_UPDATE_VERSION = "0.2.0.4";')
     (src/'dev/nxnative/android/BuildConfig.java').write_text(text)
     for relative in ['src/main/AndroidManifest.xml', 'src/ondevice/AndroidManifest.xml']:
         f = app/relative
