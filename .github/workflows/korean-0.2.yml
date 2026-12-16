@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: korean-0.2-build
+  group: korean-0.2.2.1-build
   cancel-in-progress: true
 jobs:
   build:
@@ -41,4 +41,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: PeanutsNative-KO-0.2.2.1-unsigned
+          if-no-files-found: error
           path: dist/

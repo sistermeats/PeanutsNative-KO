@@ -30,3 +30,13 @@ apksigner verify --verbose --print-certs dist/PeanutsNative_0.2.2.1_KO2_v1.apk
 
 서명 도구의 비공개 입력으로 비밀번호를 입력하세요. 공개 릴리스에는 정식 이름의 서명 APK와 대응 소스·새 해시만 올립니다. CI는 미서명 후보를 Actions 아티팩트로만 보관하며 공개 릴리스를 자동으로 덮어쓰지 않습니다.
 
+
+## Windows에서 기존 키로 서명하기
+
+Actions의 unsigned 압축을 풀고 PowerShell에서 다음 명령을 실행합니다. 경로를 실제 키 파일 위치로 바꾸세요. 비밀번호는 서명 도구에서 입력합니다.
+
+```powershell
+.\Sign-KO2.ps1 -Keystore 'I:\키폴더\peanuts-ko2-release.p12'
+```
+
+Android SDK 설치 경로가 다르면 -BuildTools 인수로 36.0.0 폴더를 지정하세요. 인증서와 정렬 검사가 통과하면 같은 폴더에 서명된 APK가 생성됩니다. 배포 전 서명된 APK의 SHA-256으로 체크섬을 갱신하세요.

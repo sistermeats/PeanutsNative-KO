@@ -2,7 +2,13 @@
 
 Peanuts Native의 비공식 한국어 UI 빌드입니다. 기존 한글 2의 업데이트 및 세이브·빌드 이전 기능을 유지합니다.
 
-## 한글 2 v4 업데이트
+## 한글 2 · 0.2.2.1 빌드 후보
+
+공식 [v0.2.2.1-1](https://github.com/igawa6/peanuts-native/releases/tag/v0.2.2.1-1) 기반입니다. 콘솔 언어, 공통 세이브 폴더, 터치 배치 및 스킨, 모드와 평문 NSP 안내 등 총 8,241개 사전 항목을 포함합니다. 기존 한글 2와 같은 앱 ID를 사용하며 세이브·빌드 이전과 보더랜드 3 셰이더 보충을 유지합니다.
+
+[Actions](https://github.com/sistermeats/PeanutsNative-KO/actions/workflows/korean-0.2.yml)의 unsigned 파일은 서명 전 후보입니다. [기존 한글 2 키로 서명하는 방법](KOREAN-BUILD.md)을 참고하세요. 실기 검증 전입니다. 공식 0.2.2.1 소스의 GPL-3.0 전문은 [COPYING](COPYING)에 있습니다.
+
+## 이전 한글 2 v4 업데이트
 
 공식 `v0.2.0-1` 기반 한글판 수정 번호 `0.2.0.4`입니다. 한글 2 사용자는 기존 앱을 유지하고 업데이트하세요.
 

@@ -23,6 +23,10 @@ with zipfile.ZipFile(a.official) as official,zipfile.ZipFile(a.candidate) as can
     checks={n:sha(official.read(n))==sha(candidate.read(n)) for n in sorted(expected-{host})}
     assert all(checks.values()),[n for n,v in checks.items() if not v]
     dictionary=json.loads(candidate.read('assets/korean-ui.json'))
+    assert dictionary['Two different saves']=='서로 다른 세이브 2개'
+    assert dictionary['Export layout']=='배치 내보내기'
+    assert dictionary['Console language']=='콘솔 언어'
+    assert dictionary['Plaintext NSP']=='평문 NSP'
     assert dictionary['On-screen controller']=='화면 터치 컨트롤러'
     assert dictionary['Edit layout']=='배치 편집'
     assert dictionary['Check for updates']=='한글판 업데이트 확인'

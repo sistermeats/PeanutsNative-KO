@@ -27,4 +27,5 @@ cp build/outputs/apk/release/nxnative-release-unsigned.apk "$repo/dist/PeanutsNa
 python3 "$repo/tools/verify.py" --official "$official" --candidate "$repo/dist/PeanutsNative_0.2.2.1_KO2_v1_unsigned.apk" --source "$work/PeanutsNative-KO-0.2.2.1" --output "$repo/dist/verification.json"
 python3 "$repo/tools/archive.py" "$work/PeanutsNative-KO-0.2.2.1" "$repo/dist/PeanutsNative_0.2.2.1_KO2_v1_source.zip"
 cd "$repo/dist"
-sha256sum *.apk *.zip verification.json > SHA256.txt
+cp "$repo/tools/Sign-KO2.ps1" "$repo/KOREAN-BUILD.md" .
+sha256sum *.apk *.zip verification.json Sign-KO2.ps1 KOREAN-BUILD.md > SHA256.txt
