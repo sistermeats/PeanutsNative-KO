@@ -148,8 +148,8 @@ def prepare(upstream, official, config, dest):
     # The official BuildConfig contains the exact registry and compatibility values.
     text = config.read_text().replace('/* JADX INFO: loaded from: classes.dex */\n','')
     text = replace_once(text,'APPLICATION_ID = "dev.nxnative.android.peanuts"','APPLICATION_ID = "dev.nxnative.android.peanutsko2"')
-    text = replace_once(text,'VERSION_CODE = 200000','VERSION_CODE = 20004')
-    text = replace_once(text,'public final class BuildConfig {','public final class BuildConfig {\n    public static final String KO_UPDATE_VERSION = "0.2.0.4";')
+    text = replace_once(text,'VERSION_CODE = 200201','VERSION_CODE = 20201')
+    text = replace_once(text,'public final class BuildConfig {','public final class BuildConfig {\n    public static final String KO_UPDATE_VERSION = "0.2.2.1";')
     (src/'dev/nxnative/android/BuildConfig.java').write_text(text)
     for relative in ['src/main/AndroidManifest.xml', 'src/ondevice/AndroidManifest.xml']:
         f = app/relative
@@ -167,7 +167,9 @@ def prepare(upstream, official, config, dest):
             else: continue
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(z.read(entry))
-    shutil.copy2(ROOT/'localization/korean-ui.json',assets/'korean-ui.json')
+    dictionary = json.loads((ROOT/'localization/korean-ui.json').read_text(encoding='utf-8'))
+    dictionary.update(json.loads((ROOT/'localization/added-0.2.2.1.json').read_text(encoding='utf-8')))
+    (assets/'korean-ui.json').write_text(json.dumps(dictionary, ensure_ascii=False, indent=2)+'\n',encoding='utf-8')
     shutil.copy2(app/'build.gradle',app/'build.upstream.gradle')
     shutil.copy2(ROOT/'tools/frontend.gradle',app/'build.gradle')
     settings = app/'settings.gradle'

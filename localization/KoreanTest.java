@@ -25,6 +25,8 @@ public class KoreanTest {
  @Before public void load(){Korean.install(RuntimeEnvironment.getApplication());}
  @Test public void newControllerAndTouchLabels(){
   assertEquals("화면 터치 컨트롤러",Korean.s("On-screen controller"));
+  assertEquals("콘솔 언어",Korean.s("Console language"));
+  assertEquals("세이브 폴더",Korean.s("Saves folder"));
   assertEquals("배치 편집",Korean.s("Edit layout"));
   assertEquals("아래쪽 버튼을 누르세요",Korean.s("Press the bottom button"));
   assertEquals("약하게",Korean.s("Weak"));

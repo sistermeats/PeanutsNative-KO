@@ -10,7 +10,7 @@ p.add_argument('--source',type=Path,required=True)
 p.add_argument('--output',type=Path,required=True)
 a=p.parse_args()
 sha=lambda data:hashlib.sha256(data).hexdigest()
-assert sha(a.official.read_bytes())=='0d88ad5e852a26c72d2798a5d37b14fc879c9a7003f163b79badbfd724dc8497'
+assert sha(a.official.read_bytes())=='5ec4a38b2d1317318d00667762d9d70888897072b5a1ef4da35ae5714b8e0de5'
 with zipfile.ZipFile(a.official) as official,zipfile.ZipFile(a.candidate) as candidate:
     expected={n for n in official.namelist() if n.startswith(('lib/','assets/')) and not n.endswith('/')}
     actual={n for n in candidate.namelist() if n.startswith(('lib/','assets/')) and not n.endswith('/')}
@@ -35,10 +35,10 @@ for f in reports:
 assert not failures and not errors and not skipped, (failures,errors,skipped)
 assert tests>=34,tests
 config=(a.source/'android/app/src/main/java/dev/nxnative/android/BuildConfig.java').read_text(encoding='utf-8')
-assert 'VERSION_NAME = "0.2.0"' in config
-assert 'VERSION_CODE = 20004' in config
+assert 'VERSION_NAME = "0.2.2.1"' in config
+assert 'VERSION_CODE = 20201' in config
 assert 'APPLICATION_ID = "dev.nxnative.android.peanutsko2"' in config
-assert 'KO_UPDATE_VERSION = "0.2.0.4"' in config
-result={'upstream_tag':'v0.2.0-1','upstream_commit':'24f42e1b109dde7fd6c86c4fa5b66fec12379739','korean_revision':'0.2.0.4','apk_sha256':sha(a.candidate.read_bytes()),'translation_entries':len(dictionary),'official_payload_files':len(checks),'rebuilt_host_sha256':host_sha,'unmodified_payload_identical':all(checks.values()),'unit_tests':{'tests':tests,'failures':failures,'errors':errors,'skipped':skipped},'signing':'verify separately with apksigner','device_install':'NOT_RUN','gameplay':'NOT_RUN','payload':checks}
+assert 'KO_UPDATE_VERSION = "0.2.2.1"' in config
+result={'upstream_tag':'v0.2.2.1-1','upstream_commit':'b208b0cc8ca47ddb38acfe956aa6e7a6a07847d2','korean_revision':'0.2.2.1','apk_sha256':sha(a.candidate.read_bytes()),'translation_entries':len(dictionary),'official_payload_files':len(checks),'rebuilt_host_sha256':host_sha,'unmodified_payload_identical':all(checks.values()),'unit_tests':{'tests':tests,'failures':failures,'errors':errors,'skipped':skipped},'signing':'verify separately with apksigner','device_install':'NOT_RUN','gameplay':'NOT_RUN','payload':checks}
 a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({k:v for k,v in result.items() if k!='payload'},ensure_ascii=False,indent=2))
