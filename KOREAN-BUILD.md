@@ -1,4 +1,4 @@
-# Peanuts Native 한글 2 · 0.2.2.1 빌드 후보
+# Peanuts Native 한글 2 · 0.2.2.1 빌드 안내
 
 공식 v0.2.2.1-1 (b208b0cc8ca47ddb38acfe956aa6e7a6a07847d2) 기반입니다. 앱 ID는 dev.nxnative.android.peanutsko2, 버전 코드는 20201, 업데이트 태그는 v0.2.2.1입니다.
 공식 소스에 이미 포함된 보더랜드 3 멈춤 수정은 중복 적용하지 않습니다. 한글 2 전용 셰이더 보충과 세이브·빌드 이전을 유지합니다. 기존 사전에 localization/added-0.2.2.1.json을 합칩니다. 실기 설치 및 플레이는 미확인입니다.

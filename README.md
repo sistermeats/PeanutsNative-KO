@@ -2,24 +2,19 @@
 
 Peanuts Native의 비공식 한국어 UI 빌드입니다. 기존 한글 2의 업데이트 및 세이브·빌드 이전 기능을 유지합니다.
 
-## 한글 2 · 0.2.2.1 빌드 후보
+## 한글 2 · 0.2.2.1
 
-공식 [v0.2.2.1-1](https://github.com/igawa6/peanuts-native/releases/tag/v0.2.2.1-1) 기반입니다. 콘솔 언어, 공통 세이브 폴더, 터치 배치 및 스킨, 모드와 평문 NSP 안내 등 총 8,241개 사전 항목을 포함합니다. 기존 한글 2와 같은 앱 ID를 사용하며 세이브·빌드 이전과 보더랜드 3 셰이더 보충을 유지합니다.
+**[서명된 APK 다운로드](https://github.com/sistermeats/PeanutsNative-KO/releases/download/v0.2.2.1/PeanutsNative_0.2.2.1_KO2_v1.apk)** · [릴리스와 대응 소스](https://github.com/sistermeats/PeanutsNative-KO/releases/tag/v0.2.2.1) · [세이브·빌드 이전 안내](MIGRATION-KO.md)
 
-[Actions](https://github.com/sistermeats/PeanutsNative-KO/actions/workflows/korean-0.2.yml)의 unsigned 파일은 서명 전 후보입니다. [기존 한글 2 키로 서명하는 방법](KOREAN-BUILD.md)을 참고하세요. 실기 검증 전입니다. 공식 0.2.2.1 소스의 GPL-3.0 전문은 [COPYING](COPYING)에 있습니다.
+기존 **Peanuts Native 한글 2** 사용자는 앱을 지우지 말고 **설정 → 앱 → 한글판 업데이트 확인**을 누르거나 위 APK를 덮어 설치하세요. 이전 한글 2와 앱 ID 및 서명이 같습니다.
 
-## 이전 한글 2 v4 업데이트
+공식 [v0.2.2.1-1](https://github.com/igawa6/peanuts-native/releases/tag/v0.2.2.1-1)을 기반으로 콘솔 언어, 공통 세이브 폴더, 터치 배치와 스킨, 모드, 평문 NSP 안내 등을 번역했습니다. 한국어 사전은 총 8,241개 항목입니다. 외부 콘텐츠와 일부 진단 문구는 영어로 표시될 수 있습니다.
 
-공식 `v0.2.0-1` 기반 한글판 수정 번호 `0.2.0.4`입니다. 한글 2 사용자는 기존 앱을 유지하고 업데이트하세요.
+세이브·빌드 이전과 보더랜드 3 셰이더 보충 기능을 유지합니다. 직접 빌드하는 경우 [빌드 및 서명 안내](KOREAN-BUILD.md)를 참고하세요. Actions에서 생성되는 미서명 APK는 설치용으로 쓸 수 없습니다.
 
-- [한글 2 v4 APK](https://github.com/sistermeats/PeanutsNative-KO/releases/download/v0.2.0.4/PeanutsNative_0.2.0_KO2_v4.apk)
-- [배포 파일·대응 소스·검사 결과](https://github.com/sistermeats/PeanutsNative-KO/releases/tag/v0.2.0.4)
-- [세이브·빌드 이전 안내](MIGRATION-KO.md)
-- [빌드 및 서명 방법](KOREAN-BUILD.md)
+[이전 한글 2 v4 릴리스](https://github.com/sistermeats/PeanutsNative-KO/releases/tag/v0.2.0.4)
 
 앱 이름은 **Peanuts Native 한글 2**, 앱 ID는 `dev.nxnative.android.peanutsko2`입니다. 기존 **Peanuts Native 한글** 및 공식 영문판과 함께 설치할 수 있습니다. 별도 앱이므로 기존 세이브·설정·접근 권한은 자동으로 이전되지 않습니다.
-
-새 컨트롤러 초기 설정, 터치 배치 편집, 테마, 게임 검색 및 빌드 키트 안내를 포함한 한국어 사전 8,070개를 제공합니다. 외부 콘텐츠·일부 동적 진단 문구는 영어로 표시될 수 있습니다.
 
 ## 보더랜드 3 수정 사항
 
@@ -30,9 +25,11 @@ Peanuts Native의 비공식 한국어 UI 빌드입니다. 기존 한글 2의 업
 
 ## 확인 범위
 
-Odin3에서 멈춤 수정 진단판으로 약 18분간 플레이 후 직접 종료했고, 추가로 로딩 후 140초간 이동과 시점 조작을 확인했습니다. 셰이더 진단판은 재실행 후 일부 표면이 개선됐다는 사용자 피드백을 받았습니다. 한글 2 v4 배포 APK의 실기 설치와 장시간 플레이는 아직 확인하지 않았습니다. 앱 자동 검사 34개가 통과했습니다.
+0.2.2.1은 자동 테스트 34개를 통과했습니다. GitHub와 PC에서 각각 빌드한 서명 전 APK의 내부 파일이 일치했습니다. 기존 한글 2와 서명 일치를 확인했습니다. 이 버전의 실기 설치와 게임 플레이는 아직 확인하지 않았습니다.
 
-원작자에게 제출한 [멈춤 수정](https://github.com/igawa6/peanuts-native/pull/3215)과 [누락 셰이더 변환 도구](https://github.com/igawa6/peanuts-native/pull/3216)는 별도 제안입니다. 기기 내 자동 변환과 한글 UI는 이 한국어 배포판에서 제공합니다.
+이전 진단판은 Odin3에서 약 18분간 멈춤 없이 플레이한 뒤 직접 종료했습니다. 셰이더 보충 후 다시 실행했을 때 일부 표면이 개선됐습니다.
+
+[멈춤 수정](https://github.com/igawa6/peanuts-native/pull/3220)은 공식 0.2.2.1 소스에 포함됐습니다. [누락 셰이더 변환 도구](https://github.com/igawa6/peanuts-native/pull/3216)는 별도로 제안했습니다. 기기 내 자동 변환과 한글 UI는 이 한국어 배포판에서 제공합니다.
 
 ## 세이브·빌드 통합 이전
 
@@ -40,7 +37,7 @@ Odin3에서 멈춤 수정 진단판으로 약 18분간 플레이 후 직접 종�
 
 - **전체 내보내기**: 앱의 세이브·빌드 팩을 ZIP 하나로 저장합니다. 등록 게임의 별도 저장 위치도 함께 확인합니다.
 - **묶음 파일 한 번에 불러오기**: 파일별 SHA-256 검증과 빌드 구조 검사 후 복원합니다. 같은 대상 폴더가 이미 있으면 덮어쓰지 않고 건너뜁니다.
-- 기존 한글판은 Android의 앱 폴더 접근 제한 때문에 PC USB 도구로 한 번 묶어야 합니다. [Windows 도구](https://github.com/sistermeats/PeanutsNative-KO/releases/download/v0.2.0.4/Peanuts-Legacy-Backup-Windows.zip) · [이전 순서](MIGRATION-KO.md)
+- 기존 한글판은 Android의 앱 폴더 접근 제한 때문에 PC USB 도구로 한 번 묶어야 합니다. [Windows 도구](https://github.com/sistermeats/PeanutsNative-KO/releases/download/v0.2.2.1/Peanuts-Legacy-Backup-Windows.zip) · [이전 순서](MIGRATION-KO.md)
 
 게임 원본·NSP/XCI/NUP·키·펌웨어·드라이버·앱 설정은 포함하지 않습니다. 게임 폴더 접근 권한은 새 앱에서 지정해야 합니다. 빌드의 버전 호환 검사는 그대로 유지합니다. 개인 세이브와 게임에서 생성된 빌드가 든 이전 ZIP을 공개 배포하지 마세요.
 
@@ -50,12 +47,12 @@ Odin3에서 멈춤 수정 진단판으로 약 18분간 플레이 후 직접 종�
 
 기존 한글판은 이 별도 설치판을 자동 업데이트로 선택하지 않습니다. 예전 한글판이 필요하면 [0.1.11 배포](https://github.com/sistermeats/PeanutsNative-KO/releases/tag/v0.1.11.1)를 이용하세요. 서명 대기 상태였던 `v0.2.0.1` 후보는 별도 기록으로 남기며 배포하지 않습니다.
 
-빌드 자료를 처음 받을 때는 **설정 → 앱 → 빌드 키트 → 빌드 키트 다운로드**를 허용하세요. Android 버전 이름은 공식 키트와 같은 `0.2.0`이고 한글판 수정 번호만 `0.2.0.4`로 구분합니다.
+빌드 자료를 처음 받을 때는 **설정 → 앱 → 빌드 키트 → 빌드 키트 다운로드**를 허용하세요. 이번 버전의 앱 버전 이름과 한글판 업데이트 번호는 모두 0.2.2.1입니다.
 
 ## 검사와 소스
 
 릴리스에 서명된 APK, 전체 수정 소스 ZIP, SHA-256 및 검사 결과를 제공합니다. 한국어 사전과 셰이더 복구 스크립트를 추가하고 실행 라이브러리 libnxhost.so를 다시 빌드했습니다. 나머지 공식 자산과 라이브러리는 원본과 대조합니다.
 
-[공식 Peanuts Native](https://github.com/igawa6/peanuts-native) · [공식 0.2.0](https://github.com/igawa6/peanuts-native/releases/tag/v0.2.0-1)
+[공식 Peanuts Native](https://github.com/igawa6/peanuts-native) · [공식 0.2.2.1](https://github.com/igawa6/peanuts-native/releases/tag/v0.2.2.1-1)
 
 코드와 각 구성요소의 라이선스는 소스 ZIP의 `LICENSE`, `android/NOTICE.md` 및 구성요소별 고지를 따릅니다. GPL-3.0-or-later 구성요소가 포함된 APK의 대응 소스를 함께 제공합니다. 게임·펌웨어·사용자 키·서명 비밀키는 배포하지 않습니다.
