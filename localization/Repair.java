@@ -14,38 +14,66 @@ import java.util.zip.ZipInputStream;
 import dalvik.system.BaseDexClassLoader;
 
 public final class Repair {
-    private static final String TAG="BL3r4";
-    private static final String VER="3387dcaa24c95de4";
+    private static final String TAG="ShaderRecovery";
+    private static final String VER="e8c1cfb809094460";
+    private static final String LEGACY="01009970122E4000";
     private final Context app;
+    private final String title;
     private final File base, raw;
-    private Repair(Context app) {
-        this.app=app;
-        base=new File(app.getFilesDir(),"bl3-repair-r4");
-        raw=new File(base,"raw");
+    public static boolean valid(String id) { return id!=null && id.matches("[a-fA-F0-9]{16}"); }
+    private static String key(String id) { return id.toUpperCase(java.util.Locale.ROOT); }
+    private static File flag(Context app,String id) {
+        return new File(app.getFilesDir(),"ko-recovery/"+key(id)+".state");
     }
-    public static void enable(Activity a, java.util.List<String> env) {
-        env.removeIf(v -> v.startsWith("PN_SHADER_RECOVERY_DIR="));
-        for (String line : env) if ("PN_BL3_REPAIR=0".equals(line)) return;
+    public static boolean enabled(Context app,String id) {
+        if(!valid(id)) return false;
+        File f=flag(app,id);
+        if(!f.exists()) return LEGACY.equalsIgnoreCase(id);
+        try(InputStream in=new FileInputStream(f)) {return in.read()==1;}
+        catch(IOException ex){return false;}
+    }
+    public static synchronized void setEnabled(Context app,String id,boolean on) {
+        if(!valid(id)) return;
+        File f=flag(app,id), tmp=new File(f.getPath()+".tmp");
         try {
-            String path=start(a);
-            if (path==null) return;
-            env.add("PN_SHADER_RECOVERY_DIR="+path);
-            File extra=new File(path,"extra.lib");
-            if (!extra.isFile()) return;
-            String mods="";
-            for (String line : env) if (line.startsWith("DM_VK_SHLIB_MODS=")) mods=line.substring("DM_VK_SHLIB_MODS=".length());
-            env.add("DM_VK_SHLIB_MODS="+(mods.isEmpty()?"":mods+":")+extra.getPath());
-        } catch (RuntimeException e) {
-            Log.e(TAG,"Unable to enable shader recovery",e);
+            Files.createDirectories(f.getParentFile().toPath());
+            Files.write(tmp.toPath(),new byte[]{(byte)(on?1:0)});
+            Files.move(tmp.toPath(),f.toPath(),java.nio.file.StandardCopyOption.ATOMIC_MOVE,java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } catch(IOException ex) {
+            tmp.delete();
+            Log.e(TAG,"Cannot persist recovery setting",ex);
+            Toast.makeText(app,"셰이더 설정 저장 실패",Toast.LENGTH_SHORT).show();
         }
     }
-    private static String start(Activity a) {
-        Repair job=new Repair(a.getApplicationContext());
-        if (!job.raw.isDirectory() && !job.raw.mkdirs()) return null;
-        Thread w=new Thread(job::watch, "BL3-shader-repair");
-        w.setDaemon(true);
-        w.start();
-        return job.base.getAbsolutePath();
+    private Repair(Context app,String title) {
+        this.app=app;
+        this.title=title;
+        base=new File(app.getFilesDir(),"ko-recovery/"+title+"/"+dev.nxnative.android.BuildConfig.NX_DMSH_VK_CHAIN);
+        raw=new File(base,"raw");
+    }
+    public static void enable(Activity a,String id,java.util.List<String> env) {
+        env.removeIf(v -> v.startsWith("PN_SHADER_RECOVERY_DIR="));
+        if(!enabled(a,id)) return;
+        if(LEGACY.equalsIgnoreCase(id) && env.contains("PN_BL3_REPAIR=0")) return;
+        try {
+            Repair job=new Repair(a.getApplicationContext(),key(id));
+            if(!job.raw.isDirectory() && !job.raw.mkdirs()) return;
+            File extra=new File(job.base,"extra.lib");
+            if(extra.isFile() && extra.length()>0) {
+                String mods="";
+                for(String line:env) if(line.startsWith("DM_VK_SHLIB_MODS=")) mods=line.substring("DM_VK_SHLIB_MODS=".length());
+                env.removeIf(v->v.startsWith("DM_VK_SHLIB_MODS="));
+                env.add("DM_VK_SHLIB_MODS="+(mods.isEmpty()?"":mods+":")+extra.getPath());
+            }
+            if(job.base.getUsableSpace()<512L*1024*1024) {
+                job.note("저장 공간 부족으로 셰이더 자동 변환을 쉬어갑니다.");
+                return;
+            }
+            Thread w=new Thread(job::watch,"Shader-repair");
+            w.setDaemon(true);
+            w.start();
+            env.add("PN_SHADER_RECOVERY_DIR="+job.base.getAbsolutePath());
+        } catch(RuntimeException ex) {Log.e(TAG,"Unable to enable shader recovery",ex);}
     }
     private void note(String s) {
         Log.i(TAG,s);
@@ -72,7 +100,7 @@ public final class Repair {
         if(base.getUsableSpace()<384L*1024*1024) throw new IOException("Low storage");
         File home=new File(app.getFilesDir(),"pack/"+VER);
         if(!new File(home,"python/bin/nxpack_worker").isFile() || !new File(home,"repo/dm/peanuts/mods/mod_shaders.py").isFile()) {
-            home=new File(base,"tools-"+VER);
+            home=new File(app.getFilesDir(),"ko-recovery/tools-"+VER);
             File ready=new File(home,"ready");
             if(!ready.isFile()) {
                 unpack("python",new File(home,"python"));
@@ -87,7 +115,7 @@ public final class Repair {
             Files.copy(src,script.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         }
         ProcessBuilder b=new ProcessBuilder("/system/bin/linker64", new File(home,"python/bin/nxpack_worker").getPath(),
-              "-I","-X","utf8",script.getPath(),home.getPath(),base.getPath());
+              "-I","-X","utf8",script.getPath(),home.getPath(),base.getPath(),title);
         b.directory(base);
         Map<String,String> e=b.environment();
         e.clear();
@@ -116,7 +144,7 @@ public final class Repair {
                 if(names==null || names.length<=done) continue;
                 if(last!=names.length) {last=names.length; quiet=0; continue;}
                 if(++quiet<2) continue;
-                note("보더랜드 3 추가 셰이더 변환 중입니다. 게임을 켜 두세요.");
+                note("추가 셰이더 변환 중입니다. 게임을 켜 두세요.");
                 int r=build();
                 if(r!=0 || !lib.isFile()) throw new IOException("worker exit "+r);
                 done=last;
@@ -125,7 +153,7 @@ public final class Repair {
             }
         } catch(Exception ex) {
             Log.e(TAG,"shader build",ex);
-            note("보더랜드 3 셰이더 변환 실패. 기존 빌드를 유지합니다.");
+            note("셰이더 변환 실패. 기존 빌드를 유지합니다.");
         }
     }
 }

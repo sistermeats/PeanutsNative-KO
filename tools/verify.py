@@ -37,12 +37,12 @@ for f in reports:
     r=ET.parse(f).getroot()
     tests+=int(r.get('tests',0));failures+=int(r.get('failures',0));errors+=int(r.get('errors',0));skipped+=int(r.get('skipped',0))
 assert not failures and not errors and not skipped, (failures,errors,skipped)
-assert tests>=34,tests
+assert tests>=38,tests
 config=(a.source/'android/app/src/main/java/dev/nxnative/android/BuildConfig.java').read_text(encoding='utf-8')
 assert 'VERSION_NAME = "0.2.2.1"' in config
-assert 'VERSION_CODE = 20201' in config
+assert 'VERSION_CODE = 20202' in config
 assert 'APPLICATION_ID = "dev.nxnative.android.peanutsko2"' in config
-assert 'KO_UPDATE_VERSION = "0.2.2.1"' in config
-result={'upstream_tag':'v0.2.2.1-1','upstream_commit':'b208b0cc8ca47ddb38acfe956aa6e7a6a07847d2','korean_revision':'0.2.2.1','apk_sha256':sha(a.candidate.read_bytes()),'translation_entries':len(dictionary),'official_payload_files':len(checks),'rebuilt_host_sha256':host_sha,'unmodified_payload_identical':all(checks.values()),'unit_tests':{'tests':tests,'failures':failures,'errors':errors,'skipped':skipped},'signing':'verify separately with apksigner','device_install':'NOT_RUN','gameplay':'NOT_RUN','payload':checks}
+assert 'KO_UPDATE_VERSION = "0.2.2.2"' in config
+result={'upstream_tag':'v0.2.2.1-1','upstream_commit':'b208b0cc8ca47ddb38acfe956aa6e7a6a07847d2','korean_revision':'0.2.2.2','apk_sha256':sha(a.candidate.read_bytes()),'translation_entries':len(dictionary),'official_payload_files':len(checks),'rebuilt_host_sha256':host_sha,'unmodified_payload_identical':all(checks.values()),'unit_tests':{'tests':tests,'failures':failures,'errors':errors,'skipped':skipped},'signing':'verify separately with apksigner','device_install':'NOT_RUN','gameplay':'NOT_RUN','payload':checks}
 a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({k:v for k,v in result.items() if k!='payload'},ensure_ascii=False,indent=2))

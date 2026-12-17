@@ -75,7 +75,7 @@
      g_lib_state = 1;
      mod_libs_load();   // PEANUTS: the mods' own shaders (above)
 +    const char *aux = getenv("PN_SHADER_RECOVERY_DIR");
-+    if (aux && !strcmp(DM_GAME_ID,"01009970122E4000"))
++    if (aux && *aux)
 +        atomic_store_explicit(&recovery_base, strdup(aux), memory_order_release);
      const char *ck = getenv("DM_VK_SHLIB_CHECK");
      if (ck && atoi(ck)) vka_shlib_check_all(&g_lib);
@@ -88,8 +88,24 @@
              pruneLaunchParams(getCacheDir(), oeParam);
 -            dev.peanuts.build.ShaderCapture.environment(this, env);   // PEANUTS: isolated silent capture, after user overrides
 +            dev.peanuts.build.ShaderCapture.environment(this, env);
-+            if ("01009970122E4000".equalsIgnoreCase(id) && !dev.peanuts.build.ShaderCapture.active(this))
-+                dev.peanuts.bl3.Repair.enable(this, env);   // PEANUTS: isolated silent capture, after user overrides
++            if (!dev.peanuts.build.ShaderCapture.active(this))
++                dev.peanuts.bl3.Repair.enable(this, id, env);   // PEANUTS: isolated silent capture, after user overrides
              for (String k : Readiness.unknownSwitches(user, KNOWN_SWITCHES)) unknownNotes.add(Readiness.unknownLine(k, switchFrom(k, files, id), KNOWN_SWITCHES));
              boolean stretch = false;
              String testCrash = null;
+--- a/android/app/src/main/java/dev/nxnative/android/GameSettings.java
++++ b/android/app/src/main/java/dev/nxnative/android/GameSettings.java
+@@ -237,2 +237,6 @@
+             speed.add(new Ui.Setting(a, "✨", "Frame generation", null).toggle(a, Lsfg.on(a, id), (b, on) -> Lsfg.on(a, id, on)).says("Adds frames between the game's own", "The game's own frames only"));
++        if (dev.peanuts.bl3.Repair.valid(id))
++            speed.add(new Ui.Setting(a, "🧩", "셰이더 자동 복구 (실험적)", null)
++                    .toggle(a, dev.peanuts.bl3.Repair.enabled(a, id), (b, on) -> dev.peanuts.bl3.Repair.setEnabled(a, id, on))
++                    .says("누락분을 변환해 재실행 시 적용 · 저장 공간 사용", "자동 변환과 보충 셰이더 적용 안 함"));
+         speed.add(track(recRows, Recommend.DRIVER, new Ui.Setting(a, "🎮", "GPU driver", v -> dev.peanuts.ui.DriverActivity.openForGame(a, g.titleId, g.name)).value(driverShort(a, id)).chevron(a)));   // PEANUTS: the full GPU driver page, scoped to this game
+--- a/android/app/src/main/java/dev/peanuts/ui/GameAreas.java
++++ b/android/app/src/main/java/dev/peanuts/ui/GameAreas.java
+@@ -77,3 +77,3 @@
+                 "Temporal sharpness", "contrast", "FSR sharpness", "contrast", "Display", "display", "Aspect ratio", "aspect");
+-        group(GRAPHICS, "Speed", "Frame rate cap", "gauge", "Hold 60 fps", "lock", "Full game speed", "fast-forward", "Dynamic resolution", "dynamic", "Frame generation", "frame-gen");
++        group(GRAPHICS, "Speed", "Frame rate cap", "gauge", "Hold 60 fps", "lock", "Full game speed", "fast-forward", "Dynamic resolution", "dynamic", "Frame generation", "frame-gen", "셰이더 자동 복구 (실험적)", "pipeline");
+         group(OPTIONS, "Game options", "Switch 2 Edition", "cartridge", "Full vegetation", "leaf", "Hidden layers off", "layers", "Cheats", "mods",

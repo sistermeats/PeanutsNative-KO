@@ -1,11 +1,12 @@
 """Translate records from the app's private cache with its own offline tools."""
 import os, sys, shutil
 from pathlib import Path
-TITLE='01009970122E4000'
+import re
 
-def repair(home, root):
+def repair(home, root, title):
+    if not re.fullmatch("[0-9A-F]{16}",title): raise ValueError("invalid title")
     repo=home/'repo'
-    os.environ.update(DM_GAME=TITLE, DM_SPLIT_SELECTED='0', PN_REUSE='0',
+    os.environ.update(DM_GAME=title, DM_SPLIT_SELECTED='0', PN_REUSE='0',
         J='2', DMSH_VK_PROCS='1', DMSH_VK_REQUIRE_ALL='0', DMSH_VK_ZSTD_LEVEL='3',
         DMSH_VK_XLATE_J='1', DMSH_VK_BATCH='32', PYTHONDONTWRITEBYTECODE='1')
     sys.dont_write_bytecode=True
@@ -18,7 +19,7 @@ def repair(home, root):
     cur=root/'extra.lib'
     old=mod.library_keys(str(cur))
     g=game.load()
-    if g.id!=TITLE: raise RuntimeError('wrong profile')
+    if g.id.upper()!=title: raise RuntimeError('wrong profile')
     work=root/'work'
     if work.exists(): shutil.rmtree(work)
     work.mkdir()
@@ -30,7 +31,7 @@ def repair(home, root):
         split.mkdir()
         S.write_outputs(tables,str(split/'pkg'),*(str(split/n) for n in mod.TABLES))
         keys=set(mod.map_keys(split/'shader_map.tsv'))
-        print('BL3 r4: validated',len(keys),'records, previous',len(old),flush=True)
+        print('Shader recovery: validated',len(keys),'records, previous',len(old),flush=True)
         if not keys or not old.issubset(keys): raise ValueError('incomplete input')
         if keys==old: return
         prof=mod.profile_copy(g.dir,split,work/'profile'/g.id)
@@ -45,7 +46,7 @@ def repair(home, root):
         built=mod.library_keys(str(new))
         if not (old < built <= keys): raise RuntimeError('no safe improvement')
         os.replace(new,cur)
-        print('BL3 r4 ready:',len(built),'shaders;',len(keys-built),'not compiled',flush=True)
+        print('Shader recovery ready:',len(built),'shaders;',len(keys-built),'not compiled',flush=True)
     finally:
         shutil.rmtree(work,ignore_errors=True)
 
@@ -55,4 +56,4 @@ if __name__=='__main__':
         if os.name == 'posix':
             import fcntl
             fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
-        repair(home, root)
+        repair(home, root, sys.argv[3])

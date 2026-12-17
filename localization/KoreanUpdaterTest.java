@@ -31,7 +31,7 @@ public class KoreanUpdaterTest {
     }
     @Test public void updateRevisionDoesNotChangeBuildKitVersion() {
         assertEquals("0.2.2.1",BuildConfig.VERSION_NAME);
-        assertEquals("0.2.2.1",Updater.version(RuntimeEnvironment.getApplication()));
+        assertEquals("0.2.2.2",Updater.version(RuntimeEnvironment.getApplication()));
     }
     @Test public void updatePageShowsTheKoreanRevisionClearly() throws Exception {
         Korean.install(RuntimeEnvironment.getApplication());
@@ -41,9 +41,9 @@ public class KoreanUpdaterTest {
         assertEquals("0.2.2.1",BuildConfig.VERSION_NAME);
     }
     @Test public void revisionWithinSameUpstreamVersionIsOffered() {
-        UpdateCheck.Release r=release("v0.2.2.1",asset("PeanutsNative_0.2.2.1_KO2_v1.apk",digest));
+        UpdateCheck.Release r=release("v0.2.2.2",asset("PeanutsNative_0.2.2.1_KO2_v2.apk",digest));
         assertNotNull(UpdateCheck.pick(Collections.singletonList(r),UpdateCheck.appVersion("0.2.0.4")));
-        assertNull(UpdateCheck.pick(Collections.singletonList(r),UpdateCheck.appVersion("0.2.2.1")));
+        assertNull(UpdateCheck.pick(Collections.singletonList(r),UpdateCheck.appVersion("0.2.2.2")));
     }
     @Test public void upstreamApkIsNotChosenEvenIfUploadedBesideKoreanApk() {
         UpdateCheck.Asset ko=asset("PeanutsNative_0.2.2.1_KO2_v1.apk",digest);
