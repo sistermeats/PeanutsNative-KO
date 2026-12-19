@@ -3,7 +3,7 @@ param(
   [string]$BuildTools = "$env:LOCALAPPDATA\Android\Sdk\build-tools\36.0.0"
 )
 $ErrorActionPreference = 'Stop'
-$baseName = 'PeanutsNative_0.2.2.1_KO2_v2'
+$baseName = 'PeanutsNative_0.2.2.1_KO2_v4'
 $apk = Join-Path $PSScriptRoot ($baseName + '_unsigned.apk')
 $outFile = Join-Path $PSScriptRoot ($baseName + '.apk')
 $expected = 'bd4fe96ecfd47926d79fe5adad33b012c297ea8e68190fc8a62b842a02f5d528'

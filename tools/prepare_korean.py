@@ -148,8 +148,9 @@ def prepare(upstream, official, config, dest):
     # The official BuildConfig contains the exact registry and compatibility values.
     text = config.read_text().replace('/* JADX INFO: loaded from: classes.dex */\n','')
     text = replace_once(text,'APPLICATION_ID = "dev.nxnative.android.peanuts"','APPLICATION_ID = "dev.nxnative.android.peanutsko2"')
-    text = replace_once(text,'VERSION_CODE = 200201','VERSION_CODE = 20202')
-    text = replace_once(text,'public final class BuildConfig {','public final class BuildConfig {\n    public static final String KO_UPDATE_VERSION = "0.2.2.2";')
+    text = replace_once(text,'VERSION_CODE = 200201','VERSION_CODE = 20204')
+    text = replace_once(text,'public final class BuildConfig {','public final class BuildConfig {\n    public static final String KO_UPDATE_VERSION = "0.2.2.4";')
+    text = replace_once(text,' DM_LSFG_FLOW ',' DM_LSFG_FI016 DM_LSFG_FLOW ')
     (src/'dev/nxnative/android/BuildConfig.java').write_text(text)
     for relative in ['src/main/AndroidManifest.xml', 'src/ondevice/AndroidManifest.xml']:
         f = app/relative
@@ -183,6 +184,7 @@ def prepare(upstream, official, config, dest):
         if not path.name.endswith('Test.java'):
             shutil.copy2(path,src/'dev/nxnative/android'/path.name)
     transfer_hooks(app)
+    shutil.copytree(ROOT/'tools/dualfg',dest,dirs_exist_ok=True)
     shutil.copy2(ROOT/'KOREAN-BUILD.md',dest/'KOREAN-BUILD.md')
     (app/'gradlew').chmod(0o755)
     return {'display_hooks':modified,'source':str(dest),'translation_entries':len(json.loads((assets/'korean-ui.json').read_text()))}

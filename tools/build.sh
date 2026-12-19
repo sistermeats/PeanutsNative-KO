@@ -23,9 +23,9 @@ if [[ -n ${ANDROID_HOME:-} ]]; then printf 'sdk.dir=%s\n' "$ANDROID_HOME" > "$ap
 cd "$app"
 ./gradlew --no-daemon assembleRelease testReleaseUnitTest --console=plain
 mkdir -p "$repo/dist"
-cp build/outputs/apk/release/nxnative-release-unsigned.apk "$repo/dist/PeanutsNative_0.2.2.1_KO2_v2_unsigned.apk"
-python3 "$repo/tools/verify.py" --official "$official" --candidate "$repo/dist/PeanutsNative_0.2.2.1_KO2_v2_unsigned.apk" --source "$work/PeanutsNative-KO-0.2.2.1" --output "$repo/dist/verification.json"
-python3 "$repo/tools/archive.py" "$work/PeanutsNative-KO-0.2.2.1" "$repo/dist/PeanutsNative_0.2.2.1_KO2_v2_source.zip"
+cp build/outputs/apk/release/nxnative-release-unsigned.apk "$repo/dist/PeanutsNative_0.2.2.1_KO2_v4_unsigned.apk"
+python3 "$repo/tools/verify.py" --official "$official" --candidate "$repo/dist/PeanutsNative_0.2.2.1_KO2_v4_unsigned.apk" --source "$work/PeanutsNative-KO-0.2.2.1" --output "$repo/dist/verification.json"
+python3 "$repo/tools/archive.py" "$work/PeanutsNative-KO-0.2.2.1" "$repo/dist/PeanutsNative_0.2.2.1_KO2_v4_source.zip"
 cd "$repo/dist"
 cp "$repo/tools/Sign-KO2.ps1" "$repo/KOREAN-BUILD.md" .
 sha256sum *.apk *.zip verification.json Sign-KO2.ps1 KOREAN-BUILD.md > SHA256.txt

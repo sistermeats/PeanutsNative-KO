@@ -2,9 +2,9 @@
 
 Peanuts Native의 비공식 한국어 UI 빌드입니다. 기존 한글 2의 업데이트 및 세이브·빌드 이전 기능을 유지합니다.
 
-## 한글 2 · 0.2.2.1 v2
+## 한글 2 · 0.2.2.1 v4
 
-**[서명된 APK 다운로드](https://github.com/sistermeats/PeanutsNative-KO/releases/download/v0.2.2.2/PeanutsNative_0.2.2.1_KO2_v2.apk)** · [릴리스와 대응 소스](https://github.com/sistermeats/PeanutsNative-KO/releases/tag/v0.2.2.2) · [세이브·빌드 이전 안내](MIGRATION-KO.md)
+**[서명된 APK 다운로드](https://github.com/sistermeats/PeanutsNative-KO/releases/download/v0.2.2.4/PeanutsNative_0.2.2.1_KO2_v4.apk)** · [릴리스와 대응 소스](https://github.com/sistermeats/PeanutsNative-KO/releases/tag/v0.2.2.4) · [세이브·빌드 이전 안내](MIGRATION-KO.md)
 
 기존 **Peanuts Native 한글 2** 사용자는 앱을 지우지 말고 **설정 → 앱 → 한글판 업데이트 확인**을 누르거나 위 APK를 덮어 설치하세요. 이전 한글 2와 앱 ID 및 서명이 같습니다.
 
@@ -15,6 +15,10 @@ Peanuts Native의 비공식 한국어 UI 빌드입니다. 기존 한글 2의 업
 [이전 한글 2 v4 릴리스](https://github.com/sistermeats/PeanutsNative-KO/releases/tag/v0.2.0.4)
 
 앱 이름은 **Peanuts Native 한글 2**, 앱 ID는 `dev.nxnative.android.peanutsko2`입니다. 기존 **Peanuts Native 한글** 및 공식 영문판과 함께 설치할 수 있습니다. 별도 앱이므로 기존 세이브·설정·접근 권한은 자동으로 이전되지 않습니다.
+
+## 프레임 생성 선택
+
+게임별 설정 → 그래픽 → 속도 → 프레임 생성에서 끄기, 기존 LSFG, 자체 보간 2× 중 하나를 선택하세요. [자체 보간](tools/dualfg/fi016/INTEGRATION.md)은 DLL 없이 실행하는 실험적 기능으로, 오딘3 실기 성능은 아직 확인하지 않았습니다. 방식 변경 후 게임을 다시 실행하세요.
 
 ## 게임별 셰이더 자동 복구
 
@@ -44,7 +48,7 @@ Peanuts Native의 비공식 한국어 UI 빌드입니다. 기존 한글 2의 업
 
 - **전체 내보내기**: 앱의 세이브·빌드 팩을 ZIP 하나로 저장합니다. 등록 게임의 별도 저장 위치도 함께 확인합니다.
 - **묶음 파일 한 번에 불러오기**: 파일별 SHA-256 검증과 빌드 구조 검사 후 복원합니다. 같은 대상 폴더가 이미 있으면 덮어쓰지 않고 건너뜁니다.
-- 기존 한글판은 Android의 앱 폴더 접근 제한 때문에 PC USB 도구로 한 번 묶어야 합니다. [Windows 도구](https://github.com/sistermeats/PeanutsNative-KO/releases/download/v0.2.2.2/Peanuts-Legacy-Backup-Windows.zip) · [이전 순서](MIGRATION-KO.md)
+- 기존 한글판은 Android의 앱 폴더 접근 제한 때문에 PC USB 도구로 한 번 묶어야 합니다. [Windows 도구](https://github.com/sistermeats/PeanutsNative-KO/releases/download/v0.2.2.4/Peanuts-Legacy-Backup-Windows.zip) · [이전 순서](MIGRATION-KO.md)
 
 게임 원본·NSP/XCI/NUP·키·펌웨어·드라이버·앱 설정은 포함하지 않습니다. 게임 폴더 접근 권한은 새 앱에서 지정해야 합니다. 빌드의 버전 호환 검사는 그대로 유지합니다. 개인 세이브와 게임에서 생성된 빌드가 든 이전 ZIP을 공개 배포하지 마세요.
 
@@ -54,7 +58,7 @@ Peanuts Native의 비공식 한국어 UI 빌드입니다. 기존 한글 2의 업
 
 기존 한글판은 이 별도 설치판을 자동 업데이트로 선택하지 않습니다. 예전 한글판이 필요하면 [0.1.11 배포](https://github.com/sistermeats/PeanutsNative-KO/releases/tag/v0.1.11.1)를 이용하세요. 서명 대기 상태였던 `v0.2.0.1` 후보는 별도 기록으로 남기며 배포하지 않습니다.
 
-빌드 자료를 처음 받을 때는 **설정 → 앱 → 빌드 키트 → 빌드 키트 다운로드**를 허용하세요. 이번 버전의 앱 버전 이름은 0.2.2.1이고 한글판 업데이트 번호는 0.2.2.2입니다.
+빌드 자료를 처음 받을 때는 **설정 → 앱 → 빌드 키트 → 빌드 키트 다운로드**를 허용하세요. 이번 버전의 앱 버전 이름은 0.2.2.1이고 한글판 업데이트 번호는 0.2.2.4입니다.
 
 ## 검사와 소스
 
