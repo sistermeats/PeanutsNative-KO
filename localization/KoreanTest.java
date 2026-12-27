@@ -1,4 +1,4 @@
-package dev.nxnative.android;
+package dev.peanuts.app;
 import android.app.Application;
 import android.widget.*;
 import android.view.View;
@@ -45,14 +45,22 @@ public class KoreanTest {
   assertEquals(0,choice[0]);d.dismiss();
  }
  @Test public void mainLabels(){assertEquals("설정",Korean.t("Settings").toString());assertEquals("라이브러리",Korean.t("Library").toString());assertEquals("진동",Korean.t("Rumble").toString());}
- @Test public void overlayPresetStillRecognizesTranslatedLabels() throws Exception {
-  Application app=RuntimeEnvironment.getApplication();LinearLayout box=new LinearLayout(app);
-  CheckBox master=new CheckBox(app);master.setText(Korean.t("Show the overlay over the game"));box.addView(master);
-  CheckBox fps=new CheckBox(app);fps.setText(Korean.t("Frame rate and frame time"));box.addView(fps);
-  CheckBox power=new CheckBox(app);power.setText(Korean.t("Power draw (W)"));power.setChecked(true);box.addView(power);
-  java.lang.reflect.Method apply=dev.peanuts.overlay.HudSettings.class.getDeclaredMethod("apply",android.content.SharedPreferences.class,LinearLayout.class,String.class,boolean.class);apply.setAccessible(true);
-  apply.invoke(null,app.getSharedPreferences("hud-test",0),box,"minimal",false);
-  assertTrue(master.isChecked());assertTrue(fps.isChecked());assertFalse(power.isChecked());
+ @Test public void overlayPresetsKeepStableIds() throws Exception {
+  for(String name:new String[]{"items","tableItems","pillItems"}) {
+   java.lang.reflect.Method m=dev.peanuts.overlay.HudSettings.class.getDeclaredMethod(name,String.class);
+   m.setAccessible(true);
+   java.util.Set<?> ids=(java.util.Set<?>)m.invoke(null,"minimal");
+   assertTrue(ids.contains("fps"));assertFalse(ids.contains("power"));
+   assertEquals(!name.equals("pillItems"),ids.contains("graph"));
+  }
+  assertEquals("프레임 시간 그래프",Korean.s("Frame time graph"));
+ }
+ @Test public void koFrameChoice(){
+  assertEquals("fi016",FrameGenChoice.backend(FrameGenChoice.valid(3,true)));
+  assertTrue(FrameGenChoice.env(3).contains("DM_FG_BACKEND=fi016"));
+  assertArrayEquals(new int[]{0,1,2,3},FrameGenChoice.offered(true));
+  assertEquals(Integer.valueOf(3),FrameGenChoice.migrate(java.util.Map.of("lsfg@123",true,"ko_fi016@123",true),true,true).get("fg_choice@123"));
+  assertEquals("ZeroFG (내장)",Korean.s(FrameGenChoice.label(1)));
  }
  @Test public void appLabelIsValidKorean(){
   Application app=RuntimeEnvironment.getApplication();

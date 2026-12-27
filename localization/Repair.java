@@ -15,7 +15,7 @@ import dalvik.system.BaseDexClassLoader;
 
 public final class Repair {
     private static final String TAG="ShaderRecovery";
-    private static final String VER="e8c1cfb809094460";
+    private static final String VER="c7888ac872aa1011";
     private static final String LEGACY="01009970122E4000";
     private final Context app;
     private final String title;
@@ -48,7 +48,7 @@ public final class Repair {
     private Repair(Context app,String title) {
         this.app=app;
         this.title=title;
-        base=new File(app.getFilesDir(),"ko-recovery/"+title+"/"+dev.nxnative.android.BuildConfig.NX_DMSH_VK_CHAIN);
+        base=new File(app.getFilesDir(),"ko-recovery/"+title+"/"+dev.peanuts.app.BuildConfig.NX_DMSH_VK_CHAIN);
         raw=new File(base,"raw");
     }
     public static void enable(Activity a,String id,java.util.List<String> env) {
@@ -96,10 +96,29 @@ public final class Repair {
             }
         }
     }
+    public static String prebuildDir(Context context) {
+        if (!enabled(context,LEGACY)) return "";
+        Repair job=new Repair(context.getApplicationContext(),LEGACY);
+        if(!job.raw.isDirectory() && !job.raw.mkdirs()) return "";
+        return job.raw.getUsableSpace() >= 768L*1024*1024 ? job.raw.getAbsolutePath() : "";
+    }
+    public static String precompile(Context context) {
+        Repair job=new Repair(context.getApplicationContext(),LEGACY);
+        String[] pairs=job.raw.list((dir,name)->name.endsWith(".ctl"));
+        if(pairs==null || pairs.length==0) return "no extra records";
+        try {
+            int result=job.build();
+            if(result!=0 || !new File(job.base,"extra.lib").isFile()) return "worker failed: "+result;
+            try(DataOutputStream stream=new DataOutputStream(new FileOutputStream(new File(job.base,"count")))){
+                stream.writeInt(pairs.length);
+            }
+            return "library ready ("+pairs.length+" records scanned)";
+        } catch(Exception e) {Log.w(TAG,"Precompile",e);return "not completed";}
+    }
     private int build() throws Exception {
         if(base.getUsableSpace()<384L*1024*1024) throw new IOException("Low storage");
         File home=new File(app.getFilesDir(),"pack/"+VER);
-        if(!new File(home,"python/bin/nxpack_worker").isFile() || !new File(home,"repo/dm/peanuts/mods/mod_shaders.py").isFile()) {
+        if(!new File(home,"python/bin/nxpack_worker").isFile() || !new File(home,"repo/engine/peanuts/mods/mod_shaders.py").isFile()) {
             home=new File(app.getFilesDir(),"ko-recovery/tools-"+VER);
             File ready=new File(home,"ready");
             if(!ready.isFile()) {

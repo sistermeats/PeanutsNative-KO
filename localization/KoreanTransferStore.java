@@ -1,4 +1,4 @@
-package dev.nxnative.android;
+package dev.peanuts.app;
 
 import org.json.JSONArray;
 import org.json.JSONObject;

@@ -1,4 +1,4 @@
-package dev.nxnative.android;
+package dev.peanuts.app;
 import android.app.Application;
 import android.content.Context;
 import dev.peanuts.bl3.Repair;

@@ -10,7 +10,7 @@ def repair(home, root, title):
         J='2', DMSH_VK_PROCS='1', DMSH_VK_REQUIRE_ALL='0', DMSH_VK_ZSTD_LEVEL='3',
         DMSH_VK_XLATE_J='1', DMSH_VK_BATCH='32', PYTHONDONTWRITEBYTECODE='1')
     sys.dont_write_bytecode=True
-    sys.path[:0]=[str(repo/d) for d in ['dm/peanuts/mods','dm/games','dm/gfx/tools','dm/tools','dm/peanuts/reuse']]
+    sys.path[:0]=[str(repo/d) for d in ['engine/peanuts/mods','games','packer','scripts','engine/peanuts/reuse']]
     if os.name=='nt':
         import vk_android_win
         vk_android_win.install()
